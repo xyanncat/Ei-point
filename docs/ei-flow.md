@@ -3,7 +3,7 @@
 Ei-Flow is the shared runtime every Ei-Point service is built on: one interaction
 lifecycle, one authorization model, one jobs/outbox backbone, one telemetry and
 shutdown contract. Bots own identities and modules; Ei-Flow owns how work flows.
-Code lives in `packages/flow/` (`@ei-point/flow`).
+Code lives in `shared/flow/` (`@ei-point/flow`).
 
 ## The five stages (§5)
 

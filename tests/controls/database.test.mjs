@@ -12,8 +12,8 @@ import {
   consumeEmbedJob,
   transaction,
   deliverCommunityMessages,
-} from "../../packages/flow/dist/index.js";
-import { CommunityService } from "../../packages/modules/community/dist/index.js";
+} from "../../shared/flow/dist/index.js";
+import { CommunityService } from "../../shared/modules/community/dist/index.js";
 let server, pool;
 const guild = "100000000000000001",
   identity = "custom-crew";

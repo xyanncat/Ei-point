@@ -12,10 +12,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Shows Cipher status, uptime, and library details.",
    "targetPaths": [
-    "packages/modules/bot-ui/src/index.ts"
+    "shared/modules/bot-ui/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/bot-ui/src/index.test.ts"
+    "shared/modules/bot-ui/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Legacy Cipher status/uptime/library declaration is carried by the shared /botinfo. Evidence: \"common command list contains the three shared commands\"; \"common command replies use the configured image\"."
@@ -29,11 +29,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Conjure a UPI payment QR for a Royal D. Paradise service — no sleight of hand.",
    "targetPaths": [
-    "apps/bots/commerce/src/commands.ts",
-    "apps/api/src/commerce-routes.ts"
+    "cipher/gateway/src/commands.ts",
+    "website/api/src/commerce-routes.ts"
    ],
    "testReferences": [
-    "apps/bots/commerce/src/commands.test.ts",
+    "cipher/gateway/src/commands.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "replaced",
@@ -48,10 +48,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Replies with the Cipher bot latency.",
    "targetPaths": [
-    "packages/modules/bot-ui/src/index.ts"
+    "shared/modules/bot-ui/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/bot-ui/src/index.test.ts"
+    "shared/modules/bot-ui/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Legacy latency reply is carried by the shared /ping. Evidence: \"common command list contains the three shared commands\"."
@@ -65,10 +65,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Refer friends and earn a 30–70% discount on one service",
    "targetPaths": [
-    "apps/bots/commerce/src/commands.ts"
+    "cipher/gateway/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/commerce/src/commands.test.ts",
+    "cipher/gateway/src/commands.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "verified",
@@ -83,14 +83,14 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Get your personal referral link (up to 5 confirmed referrals a month)",
    "targetPaths": [
-    "apps/bots/commerce/src/commands.ts"
+    "cipher/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase4/commerce.test.mjs",
-    "packages/modules/commerce/src/index.test.ts"
+    "shared/modules/commerce/src/index.test.ts"
    ],
    "status": "verified",
-   "decisionReason": "Referral link issuance with the monthly cycle cap. Evidence: packages/modules/commerce \"formats YYYY-MM and expires across month boundary\"; phase4 monthly referral persist exactly once.",
+   "decisionReason": "Referral link issuance with the monthly cycle cap. Evidence: shared/modules/commerce \"formats YYYY-MM and expires across month boundary\"; phase4 monthly referral persist exactly once.",
    "parentCommand": "referral"
   },
   {
@@ -102,10 +102,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: See your referral cycle, pending reward and past redemptions",
    "targetPaths": [
-    "apps/bots/commerce/src/commands.ts"
+    "cipher/gateway/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/commerce/src/commands.test.ts",
+    "cipher/gateway/src/commands.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "verified",
@@ -121,10 +121,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Spend a ready reward on one discounted service",
    "targetPaths": [
-    "apps/bots/commerce/src/commands.ts"
+    "cipher/gateway/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/commerce/src/commands.test.ts"
+    "cipher/gateway/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Reward redemption is carried by /referral redeem. Evidence: \"a redeemed referral is attached to one order and consumed in the same transaction\".",
@@ -139,7 +139,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the error event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -156,7 +156,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the shardError event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -173,7 +173,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the disconnect event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -190,7 +190,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the close event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -207,11 +207,11 @@
    "kind": "event",
    "expectedBehavior": "Inspect the ready event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs",
-    "packages/flow/src/lifecycle.test.ts"
+    "shared/flow/src/lifecycle.test.ts"
    ],
    "status": "verified",
    "decisionReason": "ClientReady verifies identity, registers guild commands and leaves unapproved guilds. Evidence: dispatch \"guild rejection replies ephemerally without acknowledging or running\"; lifecycle \"rejects unapproved guilds before side effects\"."
@@ -225,10 +225,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the guildCreate event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
-    "packages/flow/src/lifecycle.test.ts"
+    "shared/flow/src/lifecycle.test.ts"
    ],
    "status": "verified",
    "decisionReason": "GuildCreate leaves unapproved guilds on join. Evidence: lifecycle \"rejects unapproved guilds before side effects\"."
@@ -242,8 +242,8 @@
    "kind": "event",
    "expectedBehavior": "Inspect the interactionCreate event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "packages/flow/src/discord-dispatch.ts",
-    "apps/bots/commerce/src/index.ts"
+    "shared/flow/src/discord-dispatch.ts",
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs"
@@ -260,7 +260,7 @@
    "kind": "route",
    "expectedBehavior": "Inspect GET / for request validation, authorization, response, persistence, and error behavior.",
    "targetPaths": [
-    "apps/api/src/app.ts"
+    "website/api/src/app.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -277,10 +277,10 @@
    "kind": "route",
    "expectedBehavior": "Inspect GET /api/diagnostics for request validation, authorization, response, persistence, and error behavior.",
    "targetPaths": [
-    "apps/api/src/app.ts"
+    "website/api/src/app.ts"
    ],
    "testReferences": [
-    "apps/api/src/dashboard.test.ts",
+    "website/api/src/dashboard.test.ts",
     "tests/runtime/lightweight.test.mjs"
    ],
    "status": "replaced",
@@ -295,10 +295,10 @@
    "kind": "route",
    "expectedBehavior": "Inspect POST /api/payments/upi-qr for request validation, authorization, response, persistence, and error behavior.",
    "targetPaths": [
-    "apps/api/src/commerce-routes.ts"
+    "website/api/src/commerce-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/commerce-routes.test.ts",
+    "website/api/src/commerce-routes.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "replaced",
@@ -313,10 +313,10 @@
    "kind": "route",
    "expectedBehavior": "Inspect POST /api/payments/claim for request validation, authorization, response, persistence, and error behavior.",
    "targetPaths": [
-    "apps/api/src/commerce-routes.ts"
+    "website/api/src/commerce-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/commerce-routes.test.ts",
+    "website/api/src/commerce-routes.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "verified",
@@ -331,10 +331,10 @@
    "kind": "route",
    "expectedBehavior": "Inspect GET /api/payments/status/:orderId for request validation, authorization, response, persistence, and error behavior.",
    "targetPaths": [
-    "apps/api/src/commerce-routes.ts"
+    "website/api/src/commerce-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/commerce-routes.test.ts"
+    "website/api/src/commerce-routes.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Status route preserved with minimized public projection. Evidence: \"public RP status excludes buyer and proof and maps settled to confirmed\"."
@@ -348,10 +348,10 @@
    "kind": "route",
    "expectedBehavior": "Inspect GET /api/referrals/validate/:code for request validation, authorization, response, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/commands.ts"
+    "cipher/gateway/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/commerce/src/commands.test.ts"
+    "cipher/gateway/src/commands.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -365,10 +365,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the data event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/api/src/commerce-routes.test.ts"
+    "website/api/src/commerce-routes.test.ts"
    ],
    "testReferences": [
-    "apps/api/src/commerce-routes.test.ts",
+    "website/api/src/commerce-routes.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "replaced",
@@ -383,10 +383,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the end event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/api/src/commerce-routes.test.ts"
+    "website/api/src/commerce-routes.test.ts"
    ],
    "testReferences": [
-    "apps/api/src/commerce-routes.test.ts",
+    "website/api/src/commerce-routes.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "replaced",
@@ -401,10 +401,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the error event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/api/src/commerce-routes.test.ts"
+    "website/api/src/commerce-routes.test.ts"
    ],
    "testReferences": [
-    "apps/api/src/commerce-routes.test.ts",
+    "website/api/src/commerce-routes.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "replaced",
@@ -419,10 +419,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the data event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/api/src/commerce-routes.test.ts"
+    "website/api/src/commerce-routes.test.ts"
    ],
    "testReferences": [
-    "apps/api/src/commerce-routes.test.ts",
+    "website/api/src/commerce-routes.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "replaced",
@@ -437,10 +437,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the end event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/api/src/commerce-routes.test.ts"
+    "website/api/src/commerce-routes.test.ts"
    ],
    "testReferences": [
-    "apps/api/src/commerce-routes.test.ts",
+    "website/api/src/commerce-routes.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "replaced",
@@ -455,10 +455,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the error event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/api/src/commerce-routes.test.ts"
+    "website/api/src/commerce-routes.test.ts"
    ],
    "testReferences": [
-    "apps/api/src/commerce-routes.test.ts",
+    "website/api/src/commerce-routes.test.ts",
     "tests/phase4/commerce.test.mjs"
    ],
    "status": "replaced",
@@ -473,10 +473,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Hu Tao presents Royal Paradise — premium services, zero funerals (this week).",
    "targetPaths": [
-    "packages/modules/bot-ui/src/index.ts"
+    "shared/modules/bot-ui/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/bot-ui/src/index.test.ts"
+    "shared/modules/bot-ui/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Legacy about declaration is carried by the shared /about. Evidence: \"common command list contains the three shared commands\"."
@@ -490,10 +490,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Shows status, uptime, and library details of Hu Tao.",
    "targetPaths": [
-    "packages/modules/bot-ui/src/index.ts"
+    "shared/modules/bot-ui/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/bot-ui/src/index.test.ts"
+    "shared/modules/bot-ui/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Legacy botinfo declaration is carried by the shared /botinfo. Evidence: \"common command list contains the three shared commands\"; \"common command replies use the configured image\"."
@@ -507,11 +507,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Send a styled embed to the current channel.",
    "targetPaths": [
-    "apps/bots/himiko/src/commands.ts"
+    "himiko/gateway/src/commands.ts"
    ],
    "testReferences": [
-    "packages/flow/src/embed-delivery.test.ts",
-    "apps/api/src/control-routes.test.ts"
+    "shared/flow/src/embed-delivery.test.ts",
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Legacy embed builder (title/description/color, permission gate) is carried by Himiko /embed plus durable embed delivery. Evidence: \"valid staff embed send preserves Discord limits, disables mentions and uses stable nonce\"; \"embed delivery queues a durable job with pending status and never claims sent\"."
@@ -525,10 +525,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Replies with the bot latency — quick as a dispatched spirit.",
    "targetPaths": [
-    "packages/modules/bot-ui/src/index.ts"
+    "shared/modules/bot-ui/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/bot-ui/src/index.test.ts"
+    "shared/modules/bot-ui/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Legacy ping declaration is carried by the shared /ping. Evidence: \"common command list contains the three shared commands\"."
@@ -542,10 +542,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Displays information about a server member.",
    "targetPaths": [
-    "packages/modules/bot-ui/src/index.ts"
+    "shared/modules/bot-ui/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/bot-ui/src/index.test.ts"
+    "shared/modules/bot-ui/src/index.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -559,14 +559,14 @@
    "kind": "event",
    "expectedBehavior": "Inspect the ready event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/index.ts"
+    "himiko/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs",
-    "packages/flow/src/lifecycle.test.ts"
+    "shared/flow/src/lifecycle.test.ts"
    ],
    "status": "verified",
-   "decisionReason": "ClientReady identity verification, registration and guild reconciliation carried by the Himiko bootstrap. Evidence: dispatch guild rejection test; lifecycle \"rejects unapproved guilds before side effects\". Event wiring traced to the current bot bootstrap; no direct unit test of the callback — acceptance for the surrounding mechanism: tests/runtime/dispatch.test.mjs and packages/flow/src/lifecycle.test.ts."
+   "decisionReason": "ClientReady identity verification, registration and guild reconciliation carried by the Himiko bootstrap. Evidence: dispatch guild rejection test; lifecycle \"rejects unapproved guilds before side effects\". Event wiring traced to the current bot bootstrap; no direct unit test of the callback — acceptance for the surrounding mechanism: tests/runtime/dispatch.test.mjs and shared/flow/src/lifecycle.test.ts."
   },
   {
    "id": "Ei Paradise.zip|Ei Paradise/bots/hu-tao/src/index.js|event||guildCreate|120",
@@ -577,10 +577,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the guildCreate event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/index.ts"
+    "himiko/gateway/src/index.ts"
    ],
    "testReferences": [
-    "packages/flow/src/lifecycle.test.ts"
+    "shared/flow/src/lifecycle.test.ts"
    ],
    "status": "verified",
    "decisionReason": "GuildCreate leaves unapproved guilds. Evidence: lifecycle \"rejects unapproved guilds before side effects\"."
@@ -594,12 +594,12 @@
    "kind": "event",
    "expectedBehavior": "Inspect the guildMemberAdd event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/index.ts",
-    "apps/bots/himiko/src/delivery.ts"
+    "himiko/gateway/src/index.ts",
+    "himiko/gateway/src/delivery.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "apps/bots/himiko/src/delivery.test.ts"
+    "himiko/gateway/src/delivery.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Welcome-on-join is carried by Himiko's durable outbox delivery. Evidence: phase6 \"welcome and leave templates persist and deduplicate durable notifications\"; delivery \"announcement requires durable intent before sending and never replays a duplicate\". Bot-arrival announcement facet retired (see legacy-decisions B2)."
@@ -613,8 +613,8 @@
    "kind": "event",
    "expectedBehavior": "Inspect the interactionCreate event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "packages/flow/src/discord-dispatch.ts",
-    "apps/bots/himiko/src/index.ts"
+    "shared/flow/src/discord-dispatch.ts",
+    "himiko/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs"
@@ -631,7 +631,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the error event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/index.ts"
+    "himiko/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -648,7 +648,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the shardError event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/index.ts"
+    "himiko/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -665,7 +665,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the disconnect event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/index.ts"
+    "himiko/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -682,11 +682,11 @@
    "kind": "event",
    "expectedBehavior": "Inspect the guildMemberUpdate event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/index.ts"
+    "himiko/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "apps/bots/himiko/src/delivery.test.ts"
+    "himiko/gateway/src/delivery.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -700,10 +700,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Set the channel and message sent when someone leaves",
    "targetPaths": [
-    "apps/bots/himiko/src/community-commands.ts"
+    "himiko/gateway/src/community-commands.ts"
    ],
    "testReferences": [
-    "apps/bots/himiko/src/community-commands.test.ts",
+    "himiko/gateway/src/community-commands.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "verified",
@@ -718,10 +718,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Set the channel and message sent when someone joins",
    "targetPaths": [
-    "apps/bots/himiko/src/community-commands.ts"
+    "himiko/gateway/src/community-commands.ts"
    ],
    "testReferences": [
-    "apps/bots/himiko/src/community-commands.test.ts",
+    "himiko/gateway/src/community-commands.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "verified",
@@ -736,10 +736,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Preview the join or leave message without anyone joining",
    "targetPaths": [
-    "apps/bots/himiko/src/community-commands.ts"
+    "himiko/gateway/src/community-commands.ts"
    ],
    "testReferences": [
-    "apps/bots/himiko/src/community-commands.test.ts",
+    "himiko/gateway/src/community-commands.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "verified",
@@ -754,10 +754,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Preview the join message",
    "targetPaths": [
-    "apps/bots/himiko/src/community-commands.ts"
+    "himiko/gateway/src/community-commands.ts"
    ],
    "testReferences": [
-    "apps/bots/himiko/src/community-commands.test.ts",
+    "himiko/gateway/src/community-commands.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "verified",
@@ -773,10 +773,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Preview the leave message",
    "targetPaths": [
-    "apps/bots/himiko/src/community-commands.ts"
+    "himiko/gateway/src/community-commands.ts"
    ],
    "testReferences": [
-    "apps/bots/himiko/src/community-commands.test.ts",
+    "himiko/gateway/src/community-commands.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "verified",
@@ -792,12 +792,12 @@
    "kind": "event",
    "expectedBehavior": "Inspect the GuildMemberAdd event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/index.ts",
-    "apps/bots/himiko/src/delivery.ts"
+    "himiko/gateway/src/index.ts",
+    "himiko/gateway/src/delivery.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "apps/bots/himiko/src/delivery.test.ts"
+    "himiko/gateway/src/delivery.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Member-join welcome carried by Himiko durable delivery. Evidence: phase6 \"welcome and leave templates persist and deduplicate durable notifications\"."
@@ -811,12 +811,12 @@
    "kind": "event",
    "expectedBehavior": "Inspect the GuildMemberRemove event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/index.ts",
-    "apps/bots/himiko/src/delivery.ts"
+    "himiko/gateway/src/index.ts",
+    "himiko/gateway/src/delivery.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "apps/bots/himiko/src/delivery.test.ts"
+    "himiko/gateway/src/delivery.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Member-leave greeting carried by Himiko durable delivery. Evidence: phase6 welcome/leave template test."
@@ -830,10 +830,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Ask the assistant anything",
    "targetPaths": [
-    "apps/bots/ai/src/index.ts"
+    "cyrene/gateway/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/ai/src/index.test.ts",
+    "shared/modules/ai/src/index.test.ts",
     "tests/ai/database.test.mjs"
    ],
    "status": "replaced",
@@ -848,10 +848,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Speak with Cyrene — a gentle keeper of memories",
    "targetPaths": [
-    "apps/bots/ai/src/persona.ts"
+    "cyrene/gateway/src/persona.ts"
    ],
    "testReferences": [
-    "apps/bots/ai/src/persona.test.ts"
+    "cyrene/gateway/src/persona.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -865,10 +865,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show which model each command routes to, and whether its API key is configured",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -882,10 +882,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Clear your stored AI conversation context",
    "targetPaths": [
-    "packages/modules/ai/src/index.ts"
+    "shared/modules/ai/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/ai/src/index.test.ts"
+    "shared/modules/ai/src/index.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -899,11 +899,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Have Cyrene speak text aloud",
    "targetPaths": [
-    "apps/bots/ai/src/tts.ts"
+    "cyrene/gateway/src/tts.ts"
    ],
    "testReferences": [
-    "apps/bots/ai/src/response-policy.test.ts",
-    "packages/modules/tts/src/index.test.ts"
+    "cyrene/gateway/src/response-policy.test.ts",
+    "shared/modules/tts/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/speak synthesizes and attaches audio (voice clone + bounded queue). Evidence: \"every registered Cyrene command replies publicly\"; tts \"synthesizes through the injected provider\"; \"enforces the TTS deadline for a provider that ignores AbortSignal\"."
@@ -917,7 +917,7 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Administrative card issuance and revocation (master operator only)",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs",
@@ -935,7 +935,7 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Issue a card instance to a user",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs",
@@ -954,7 +954,7 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Revoke a card instance from circulation",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs",
@@ -973,11 +973,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show details of a specific card instance",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "apps/bots/community/src/response-policy.test.ts"
+    "silver-wolf/gateway/src/response-policy.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -991,11 +991,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show your collectible card collection",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "apps/bots/community/src/response-policy.test.ts"
+    "silver-wolf/gateway/src/response-policy.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/cards carries collection inspection. Evidence: phase6 \"card inspection stays within the guild...\"; response-policy \"every registered SilverWolf command declares its reply visibility\"."
@@ -1009,11 +1009,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show collection statistics and berries balance",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "apps/bots/community/src/response-policy.test.ts"
+    "silver-wolf/gateway/src/response-policy.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -1027,10 +1027,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show or reshuffle your deck",
    "targetPaths": [
-    "packages/modules/games/src/index.ts"
+    "shared/modules/games/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/games/src/index.test.ts",
+    "shared/modules/games/src/index.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "replaced",
@@ -1045,10 +1045,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show the hand from your last round",
    "targetPaths": [
-    "packages/modules/games/src/index.ts"
+    "shared/modules/games/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/games/src/index.test.ts",
+    "shared/modules/games/src/index.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "replaced",
@@ -1063,11 +1063,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show the items you have won",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "apps/bots/community/src/response-policy.test.ts"
+    "silver-wolf/gateway/src/response-policy.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/inventory carries collection listing. Evidence: phase6 \"reserved cards cannot be listed or offered twice; cancellation releases them\"; response-policy SilverWolf surface test."
@@ -1081,11 +1081,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show the card-pack catalog",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "packages/modules/games/src/index.test.ts"
+    "shared/modules/games/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Legacy pack catalog is carried by /packs (the current /market is the listing marketplace, added per spec). Evidence: phase6 \"pack opening is priced by server, idempotent and enforces finite supply\"; games \"rarity buckets partition the unit interval\"."
@@ -1099,7 +1099,7 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Open a card pack",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs"
@@ -1116,10 +1116,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Deal a round of five-card draw against the house",
    "targetPaths": [
-    "packages/modules/games/src/index.ts"
+    "shared/modules/games/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/games/src/index.test.ts",
+    "shared/modules/games/src/index.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "replaced",
@@ -1134,10 +1134,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show your score and win/loss record",
    "targetPaths": [
-    "packages/modules/games/src/index.ts"
+    "shared/modules/games/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/games/src/index.test.ts",
+    "shared/modules/games/src/index.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "replaced",
@@ -1152,7 +1152,7 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Sell one of your cards for berries",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs"
@@ -1169,7 +1169,7 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Create, accept, or cancel a card trade",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs"
@@ -1186,7 +1186,7 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Propose a trade to another player",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs"
@@ -1204,7 +1204,7 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Accept a pending trade addressed to you",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs"
@@ -1222,7 +1222,7 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Cancel a trade you initiated",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs"
@@ -1240,7 +1240,7 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: List the trades you have open or are addressed to you",
    "targetPaths": [
-    "apps/bots/community/src/commands.ts"
+    "silver-wolf/gateway/src/commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs"
@@ -1257,10 +1257,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show the members with the most XP in this server",
    "targetPaths": [
-    "apps/bots/himiko/src/community-commands.ts"
+    "himiko/gateway/src/community-commands.ts"
    ],
    "testReferences": [
-    "apps/bots/himiko/src/community-commands.test.ts",
+    "himiko/gateway/src/community-commands.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "verified",
@@ -1275,11 +1275,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show XP, level, message count and voice time for a member",
    "targetPaths": [
-    "apps/bots/himiko/src/community-commands.ts"
+    "himiko/gateway/src/community-commands.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "apps/bots/himiko/src/community-commands.test.ts"
+    "himiko/gateway/src/community-commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/rank XP/level/message/voice stats. Evidence: phase6 \"rank returns the correct position and successful level-up is durable\"."
@@ -1293,10 +1293,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Set the channel where level-up announcements are posted",
    "targetPaths": [
-    "apps/bots/himiko/src/community-commands.ts"
+    "himiko/gateway/src/community-commands.ts"
    ],
    "testReferences": [
-    "apps/bots/himiko/src/community-commands.test.ts",
+    "himiko/gateway/src/community-commands.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "verified",
@@ -1311,11 +1311,11 @@
    "kind": "event",
    "expectedBehavior": "Inspect the MessageCreate event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/index.ts"
+    "himiko/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/phase6/database.test.mjs",
-    "packages/modules/community/src/service.test.ts"
+    "shared/modules/community/src/service.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Message XP award carried by the Himiko message handler. Evidence: phase6 \"concurrent XP events obey cooldown; duplicate delivery never awards twice\"; service \"text XP uses its amount and its per-source cooldown\"."
@@ -1329,11 +1329,11 @@
    "kind": "event",
    "expectedBehavior": "Inspect the VoiceStateUpdate event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/himiko/src/voice-xp.ts"
+    "himiko/gateway/src/voice-xp.ts"
    ],
    "testReferences": [
-    "apps/bots/himiko/src/voice-xp.test.ts",
-    "packages/modules/community/src/service.test.ts"
+    "himiko/gateway/src/voice-xp.test.ts",
+    "shared/modules/community/src/service.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Voice XP carried by Himiko's voice-XP pump over guild voice states. Evidence: \"voice XP requires a non-AFK channel with at least two human members\"; \"voice XP excludes bots, AFK members, and deafened members\"; service \"voice XP respects per-member cooldown and ignores an already-seen interval\"."
@@ -1347,11 +1347,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Ask the AI search assistant",
    "targetPaths": [
-    "apps/bots/ai/src/index.ts",
-    "apps/bots/ai/src/tts.ts"
+    "cyrene/gateway/src/index.ts",
+    "cyrene/gateway/src/tts.ts"
    ],
    "testReferences": [
-    "apps/bots/ai/src/response-policy.test.ts"
+    "cyrene/gateway/src/response-policy.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -1365,11 +1365,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Choose which event categories are logged",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts",
-    "packages/modules/logging/src/index.test.ts"
+    "website/api/src/control-routes.test.ts",
+    "shared/modules/logging/src/index.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -1383,11 +1383,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Look up stored message event logs",
    "targetPaths": [
-    "packages/modules/logging/src/index.ts",
-    "apps/bots/kafka/src/index.ts"
+    "shared/modules/logging/src/index.ts",
+    "kafka/gateway/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/logging/src/index.test.ts",
+    "shared/modules/logging/src/index.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "replaced",
@@ -1402,11 +1402,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show recent message edits and deletions",
    "targetPaths": [
-    "packages/modules/logging/src/index.ts",
-    "apps/bots/kafka/src/index.ts"
+    "shared/modules/logging/src/index.ts",
+    "kafka/gateway/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/logging/src/index.test.ts",
+    "shared/modules/logging/src/index.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "replaced",
@@ -1422,11 +1422,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Look up non-message server event logs",
    "targetPaths": [
-    "packages/modules/logging/src/index.ts",
-    "apps/bots/kafka/src/index.ts"
+    "shared/modules/logging/src/index.ts",
+    "kafka/gateway/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/logging/src/index.test.ts",
+    "shared/modules/logging/src/index.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "replaced",
@@ -1441,11 +1441,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show recent member, channel, role, voice and moderation events",
    "targetPaths": [
-    "packages/modules/logging/src/index.ts",
-    "apps/bots/kafka/src/index.ts"
+    "shared/modules/logging/src/index.ts",
+    "kafka/gateway/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/logging/src/index.test.ts",
+    "shared/modules/logging/src/index.test.ts",
     "tests/phase6/database.test.mjs"
    ],
    "status": "replaced",
@@ -1461,10 +1461,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Set the channel where live log embeds are posted",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -1478,10 +1478,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Configure AutoMod event logging",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -1495,10 +1495,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Set the channel where AutoMod actions are logged",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -1513,11 +1513,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Ban a member from the server",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/moderation/src/commands.test.ts",
-    "packages/modules/moderation/src/index.test.ts"
+    "kafka/moderation/src/commands.test.ts",
+    "shared/modules/moderation/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/ban carry: durable intent before Discord action, one reply. Evidence: \"database intent failure prevents Discord sanction\"; \"durable intent precedes Discord and duplicate interactions never replay\"."
@@ -1531,8 +1531,8 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Set the role that may use moderation commands in this server",
    "targetPaths": [
-    "packages/flow/src/controls.ts",
-    "apps/api/src/control-routes.ts"
+    "shared/flow/src/controls.ts",
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
     "tests/controls/database.test.mjs",
@@ -1550,11 +1550,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Timeout a member",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/moderation/src/commands.test.ts",
-    "packages/modules/moderation/src/index.test.ts"
+    "kafka/moderation/src/commands.test.ts",
+    "shared/modules/moderation/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Legacy /mute is carried by /timeout apply (bounded duration). Evidence: module moderation \"accepts up to 28 days, rejects beyond\"; bots commands \"durable intent precedes Discord and duplicate interactions never replay\"."
@@ -1568,10 +1568,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Bulk-delete messages or remove members by role",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "packages/modules/moderation/src/index.test.ts"
+    "shared/modules/moderation/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/purge bulk message removal. Evidence: \"plans bulk within limits\"; \"rejects bad counts, degrades old messages to manual\"."
@@ -1585,10 +1585,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Delete recent messages",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "packages/modules/moderation/src/index.test.ts"
+    "shared/modules/moderation/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Message-purge facet carried by /purge. Evidence: \"plans bulk within limits\".",
@@ -1603,10 +1603,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Kick every member with a role (dry run unless confirmed)",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "packages/modules/moderation/src/index.test.ts"
+    "shared/modules/moderation/src/index.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -1621,10 +1621,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Delete recent bot messages",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "packages/modules/moderation/src/index.test.ts"
+    "shared/modules/moderation/src/index.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -1639,10 +1639,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Unban a user by ID",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "packages/modules/moderation/src/expiry.test.ts",
+    "shared/modules/moderation/src/expiry.test.ts",
     "tests/moderation/expiry-database.test.mjs"
    ],
    "status": "verified",
@@ -1657,10 +1657,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Remove a timeout from a member",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/moderation/src/commands.test.ts"
+    "kafka/moderation/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Legacy /unmute is carried by /timeout remove. Evidence: \"timeout removal persists intent before clearing the Discord timeout\"."
@@ -1674,11 +1674,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Manage member warnings",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/moderation/src/commands.test.ts",
-    "packages/modules/moderation/src/index.test.ts"
+    "kafka/moderation/src/commands.test.ts",
+    "shared/modules/moderation/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/warn add|remove with case records. Evidence: \"warn remove voids the guild-scoped warning and records the moderator reason atomically\"; \"denies without the exact scope\"."
@@ -1692,10 +1692,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Warn a member",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/moderation/src/commands.test.ts"
+    "kafka/moderation/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Warn issuance. Evidence: \"durable intent precedes Discord and duplicate interactions never replay\".",
@@ -1710,10 +1710,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Remove an active warning by its number",
    "targetPaths": [
-    "apps/bots/moderation/src/commands.ts"
+    "kafka/moderation/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/moderation/src/commands.test.ts"
+    "kafka/moderation/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Warn removal. Evidence: \"warn remove voids the guild-scoped warning and records the moderator reason atomically\".",
@@ -1728,10 +1728,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the AutoModerationActionExecution event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -1745,12 +1745,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Enable or disable raid and permission-abuse protection",
    "targetPaths": [
-    "apps/bots/kafka/src/index.ts",
-    "apps/api/src/control-routes.ts"
+    "kafka/gateway/src/index.ts",
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "packages/modules/security/src/index.test.ts",
-    "apps/api/src/control-routes.test.ts"
+    "shared/modules/security/src/index.test.ts",
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -1764,12 +1764,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Turn antinuke on",
    "targetPaths": [
-    "apps/bots/kafka/src/index.ts",
-    "apps/api/src/control-routes.ts"
+    "kafka/gateway/src/index.ts",
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "packages/modules/security/src/index.test.ts",
-    "apps/api/src/control-routes.test.ts"
+    "shared/modules/security/src/index.test.ts",
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -1784,12 +1784,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Turn antinuke off",
    "targetPaths": [
-    "apps/bots/kafka/src/index.ts",
-    "apps/api/src/control-routes.ts"
+    "kafka/gateway/src/index.ts",
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "packages/modules/security/src/index.test.ts",
-    "apps/api/src/control-routes.test.ts"
+    "shared/modules/security/src/index.test.ts",
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -1804,12 +1804,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Emergency server lockdown (Zoro)",
    "targetPaths": [
-    "apps/bots/security/src/lockdown.ts",
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/lockdown.ts",
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/lockdown.test.ts",
-    "apps/bots/security/src/commands.test.ts"
+    "kafka/security/src/lockdown.test.ts",
+    "kafka/security/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/security lockdown mode:on|off replaces the subcommand pair; durable recovery image first. Evidence: \"lockdown persists originals before effects and restores exact overwrite bits\"; \"partial Discord failure retains durable originals and never claims applied\"."
@@ -1823,11 +1823,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Lock the server down — raise verification + revoke @everyone send",
    "targetPaths": [
-    "apps/bots/security/src/lockdown.ts",
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/lockdown.ts",
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/lockdown.test.ts"
+    "kafka/security/src/lockdown.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Apply-lockdown facet. Evidence: \"lockdown persists originals before effects and restores exact overwrite bits\".",
@@ -1842,11 +1842,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Lift the lockdown Zoro applied",
    "targetPaths": [
-    "apps/bots/security/src/lockdown.ts",
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/lockdown.ts",
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/lockdown.test.ts"
+    "kafka/security/src/lockdown.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Lift-lockdown facet with exact restore. Evidence: \"lockdown persists originals before effects and restores exact overwrite bits\"; \"missing recovery image fails closed\".",
@@ -1861,10 +1861,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Security posture scan of this server (Zoro)",
    "targetPaths": [
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/commands.test.ts"
+    "kafka/security/src/commands.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -1878,11 +1878,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Inspect recorded security events",
    "targetPaths": [
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/commands.test.ts",
-    "packages/modules/security/src/index.test.ts"
+    "kafka/security/src/commands.test.ts",
+    "shared/modules/security/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/security status posture readout (lockdown state, scores, bands). Evidence: \"lockdown command cannot report engagement without a Discord executor\"; module \"starts at 100 and decays with violations\"."
@@ -1896,12 +1896,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show recent antinuke events for this server",
    "targetPaths": [
-    "apps/bots/security/src/commands.ts",
-    "apps/bots/kafka/src/index.ts"
+    "kafka/security/src/commands.ts",
+    "kafka/gateway/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/security/src/index.test.ts",
-    "apps/bots/security/src/commands.test.ts"
+    "shared/modules/security/src/index.test.ts",
+    "kafka/security/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/security incidents journal replaces the log view. Evidence: module \"flags threshold joins inside the window\"; \"bands map to the right actions\".",
@@ -1916,10 +1916,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Inspect or test the SLM content classifier (Zoro)",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -1933,10 +1933,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show SLM configuration",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -1951,10 +1951,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Classify a sample of text",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -1969,12 +1969,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Capture or restore server config snapshots (Zoro)",
    "targetPaths": [
-    "apps/bots/security/src/snapshot.ts",
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/snapshot.ts",
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/snapshot.test.ts",
-    "apps/bots/security/src/commands.test.ts"
+    "kafka/security/src/snapshot.test.ts",
+    "kafka/security/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Snapshot capture/restore surface. Evidence: \"unsupported channel types and legacy snapshots are rejected before effects\"; \"recovery remaps roles, parent categories, channel overwrites and guild settings in order\"."
@@ -1988,12 +1988,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Store a snapshot of roles + channels now",
    "targetPaths": [
-    "apps/bots/security/src/snapshot.ts",
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/snapshot.ts",
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "packages/modules/security/src/index.test.ts",
-    "apps/bots/security/src/commands.test.ts"
+    "shared/modules/security/src/index.test.ts",
+    "kafka/security/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Capture carried by /security snapshot create (checksum-verified). Evidence: module \"checksum round-trips and detects tampering\"; bots \"Manage Server alone cannot execute snapshot restoration\".",
@@ -2008,12 +2008,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Recreate any roles/channels missing from the latest snapshot",
    "targetPaths": [
-    "apps/bots/security/src/snapshot.ts",
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/snapshot.ts",
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/snapshot.test.ts",
-    "apps/bots/security/src/commands.test.ts"
+    "kafka/security/src/snapshot.test.ts",
+    "kafka/security/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Restore carried by /security snapshot restore (owner-only). Evidence: \"recovery remaps roles, parent categories, channel overwrites and guild settings in order\"; \"failed Discord create has no completion checkpoint or invented remapped id\"; \"Manage Server alone cannot execute snapshot restoration\".",
@@ -2028,12 +2028,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show when the latest snapshot was taken",
    "targetPaths": [
-    "apps/bots/security/src/snapshot.ts",
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/snapshot.ts",
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/commands.test.ts",
-    "packages/modules/security/src/index.test.ts"
+    "kafka/security/src/commands.test.ts",
+    "shared/modules/security/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Listing carried by /security snapshot list. Evidence: \"owner gets a specific unsupported legacy snapshot result with no executor call\"; module \"restore plan recreates only missing entries\".",
@@ -2048,11 +2048,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Inspect Zoro threat config and per-member trust (Zoro)",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts",
-    "packages/modules/security/src/index.test.ts"
+    "website/api/src/control-routes.test.ts",
+    "shared/modules/security/src/index.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -2066,11 +2066,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show current raid thresholds and modes",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts",
-    "packages/modules/security/src/index.test.ts"
+    "website/api/src/control-routes.test.ts",
+    "shared/modules/security/src/index.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -2085,10 +2085,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show a member's trust score",
    "targetPaths": [
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "packages/modules/security/src/index.test.ts"
+    "shared/modules/security/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Per-user trust band carried by /security trust. Evidence: \"starts at 100 and decays with violations\"; \"old violations decay; whitelist pins to 100\".",
@@ -2103,11 +2103,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show whether a Zoro lockdown is currently recorded",
    "targetPaths": [
-    "apps/bots/security/src/commands.ts",
-    "apps/bots/security/src/lockdown.ts"
+    "kafka/security/src/commands.ts",
+    "kafka/security/src/lockdown.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/lockdown.test.ts"
+    "kafka/security/src/lockdown.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Automated lockdown policy carried by /security lockdown. Evidence: \"lockdown persists originals before effects and restores exact overwrite bits\".",
@@ -2122,12 +2122,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Exempt users and roles from antinuke enforcement",
    "targetPaths": [
-    "apps/bots/security/src/commands.ts",
-    "packages/modules/security/src/index.ts"
+    "kafka/security/src/commands.ts",
+    "shared/modules/security/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/security/src/index.test.ts",
-    "apps/bots/security/src/commands.test.ts"
+    "shared/modules/security/src/index.test.ts",
+    "kafka/security/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "/security whitelist group (add|remove|list). Evidence: \"old violations decay; whitelist pins to 100\"."
@@ -2141,12 +2141,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Exempt a user or role",
    "targetPaths": [
-    "apps/bots/security/src/commands.ts",
-    "packages/modules/security/src/index.ts"
+    "kafka/security/src/commands.ts",
+    "shared/modules/security/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/security/src/index.test.ts",
-    "apps/bots/security/src/commands.test.ts"
+    "shared/modules/security/src/index.test.ts",
+    "kafka/security/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Whitelist add carried by /security whitelist add (durable grant). Evidence: \"old violations decay; whitelist pins to 100\".",
@@ -2161,12 +2161,12 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Remove an exemption",
    "targetPaths": [
-    "apps/bots/security/src/commands.ts",
-    "packages/modules/security/src/index.ts"
+    "kafka/security/src/commands.ts",
+    "shared/modules/security/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/security/src/index.test.ts",
-    "apps/bots/security/src/commands.test.ts"
+    "shared/modules/security/src/index.test.ts",
+    "kafka/security/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Whitelist remove carried by /security whitelist remove. Evidence: \"old violations decay; whitelist pins to 100\".",
@@ -2181,10 +2181,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Zoro control panel",
    "targetPaths": [
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/commands.test.ts"
+    "kafka/security/src/commands.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Security control center replaced by the /security command tree. Evidence: \"lockdown command cannot report engagement without a Discord executor\"."
@@ -2198,11 +2198,11 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show Zoro status",
    "targetPaths": [
-    "apps/bots/security/src/commands.ts"
+    "kafka/security/src/commands.ts"
    ],
    "testReferences": [
-    "apps/bots/security/src/commands.test.ts",
-    "packages/modules/security/src/index.test.ts"
+    "kafka/security/src/commands.test.ts",
+    "shared/modules/security/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Status carried by /security status. Evidence: module \"starts at 100 and decays with violations\".",
@@ -2217,10 +2217,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Apply a preset configuration",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -2235,10 +2235,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Enable Zoro",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -2253,10 +2253,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Disable Zoro",
    "targetPaths": [
-    "apps/api/src/control-routes.ts"
+    "website/api/src/control-routes.ts"
    ],
    "testReferences": [
-    "apps/api/src/control-routes.test.ts"
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md",
@@ -2271,8 +2271,8 @@
    "kind": "event",
    "expectedBehavior": "Inspect the SIGTERM event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts",
-    "packages/flow/src/shutdown.ts"
+    "cipher/gateway/src/index.ts",
+    "shared/flow/src/shutdown.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs"
@@ -2289,8 +2289,8 @@
    "kind": "event",
    "expectedBehavior": "Inspect the SIGINT event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts",
-    "packages/flow/src/shutdown.ts"
+    "cipher/gateway/src/index.ts",
+    "shared/flow/src/shutdown.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs"
@@ -2307,7 +2307,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the InteractionCreate event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "packages/flow/src/discord-dispatch.ts"
+    "shared/flow/src/discord-dispatch.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs"
@@ -2324,11 +2324,11 @@
    "kind": "event",
    "expectedBehavior": "Inspect the ClientReady event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs",
-    "packages/flow/src/controls.test.ts"
+    "shared/flow/src/controls.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -2342,8 +2342,8 @@
    "kind": "event",
    "expectedBehavior": "Inspect the Error event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts",
-    "apps/api/src/app.ts"
+    "cipher/gateway/src/index.ts",
+    "website/api/src/app.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -2360,8 +2360,8 @@
    "kind": "event",
    "expectedBehavior": "Inspect the SIGTERM event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts",
-    "packages/flow/src/shutdown.ts"
+    "cipher/gateway/src/index.ts",
+    "shared/flow/src/shutdown.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs"
@@ -2378,8 +2378,8 @@
    "kind": "event",
    "expectedBehavior": "Inspect the SIGINT event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts",
-    "packages/flow/src/shutdown.ts"
+    "cipher/gateway/src/index.ts",
+    "shared/flow/src/shutdown.ts"
    ],
    "testReferences": [
     "tests/runtime/dispatch.test.mjs"
@@ -2396,8 +2396,8 @@
    "kind": "event",
    "expectedBehavior": "Inspect the unhandledRejection event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts",
-    "apps/api/src/app.ts"
+    "cipher/gateway/src/index.ts",
+    "website/api/src/app.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -2414,8 +2414,8 @@
    "kind": "event",
    "expectedBehavior": "Inspect the uncaughtException event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts",
-    "apps/api/src/app.ts"
+    "cipher/gateway/src/index.ts",
+    "website/api/src/app.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -2432,8 +2432,8 @@
    "kind": "event",
    "expectedBehavior": "Inspect the warning event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts",
-    "apps/api/src/app.ts"
+    "cipher/gateway/src/index.ts",
+    "website/api/src/app.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -2450,7 +2450,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the error event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/api/src/app.ts"
+    "website/api/src/app.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -2467,7 +2467,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the error event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/api/src/app.ts"
+    "website/api/src/app.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -2484,11 +2484,11 @@
    "kind": "event",
    "expectedBehavior": "Inspect the ClientReady event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
-    "packages/flow/src/lifecycle.test.ts",
-    "apps/api/src/control-routes.test.ts"
+    "shared/flow/src/lifecycle.test.ts",
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Ready-time guild lock reconciliation carried by per-bot ClientReady handlers. Evidence: lifecycle \"rejects unapproved guilds before side effects\"; control-routes \"approving a third guild is refused while two are approved\"."
@@ -2502,11 +2502,11 @@
    "kind": "event",
    "expectedBehavior": "Inspect the GuildCreate event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
-    "packages/flow/src/lifecycle.test.ts",
-    "apps/api/src/control-routes.test.ts"
+    "shared/flow/src/lifecycle.test.ts",
+    "website/api/src/control-routes.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Join-time guild lock carried by per-bot GuildCreate handlers (leave unapproved). Evidence: lifecycle \"rejects unapproved guilds before side effects\"."
@@ -2520,7 +2520,7 @@
    "kind": "event",
    "expectedBehavior": "Inspect the GuildDelete event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -2537,10 +2537,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show version and status for this bot",
    "targetPaths": [
-    "packages/modules/bot-ui/src/index.ts"
+    "shared/modules/bot-ui/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/bot-ui/src/index.test.ts"
+    "shared/modules/bot-ui/src/index.test.ts"
    ],
    "status": "verified",
    "decisionReason": "Shared /about preserved. Evidence: \"common command list contains the three shared commands\"."
@@ -2554,10 +2554,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: List the commands this bot provides",
    "targetPaths": [
-    "packages/modules/bot-ui/src/index.ts"
+    "shared/modules/bot-ui/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/bot-ui/src/index.test.ts"
+    "shared/modules/bot-ui/src/index.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -2571,10 +2571,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show information about this server",
    "targetPaths": [
-    "packages/modules/bot-ui/src/index.ts"
+    "shared/modules/bot-ui/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/bot-ui/src/index.test.ts"
+    "shared/modules/bot-ui/src/index.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -2588,10 +2588,10 @@
    "kind": "command",
    "expectedBehavior": "Legacy declaration: Show information about a server member",
    "targetPaths": [
-    "packages/modules/bot-ui/src/index.ts"
+    "shared/modules/bot-ui/src/index.ts"
    ],
    "testReferences": [
-    "packages/modules/bot-ui/src/index.test.ts"
+    "shared/modules/bot-ui/src/index.test.ts"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -2674,7 +2674,7 @@
    "expectedBehavior": "Inspect the data event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
     "package.json",
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs",
@@ -2693,7 +2693,7 @@
    "expectedBehavior": "Inspect the data event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
     "package.json",
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs",
@@ -2712,7 +2712,7 @@
    "expectedBehavior": "Inspect the exit event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
     "package.json",
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs",
@@ -2731,7 +2731,7 @@
    "expectedBehavior": "Inspect the SIGINT event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
     "package.json",
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs",
@@ -2750,7 +2750,7 @@
    "expectedBehavior": "Inspect the SIGTERM event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
     "package.json",
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs",
@@ -2769,7 +2769,7 @@
    "expectedBehavior": "Inspect the exit event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
     "package.json",
-    "apps/bots/commerce/src/index.ts"
+    "cipher/gateway/src/index.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs",
@@ -2788,7 +2788,7 @@
    "expectedBehavior": "Inspect the exit event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
     "package.json",
-    "apps/api/src/app.ts"
+    "website/api/src/app.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -2806,7 +2806,7 @@
    "expectedBehavior": "Inspect the SIGINT event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
     "package.json",
-    "apps/api/src/app.ts"
+    "website/api/src/app.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -2824,7 +2824,7 @@
    "expectedBehavior": "Inspect the SIGTERM event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
     "package.json",
-    "apps/api/src/app.ts"
+    "website/api/src/app.ts"
    ],
    "testReferences": [
     "tests/runtime/lightweight.test.mjs"
@@ -2841,10 +2841,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the error event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_runtime_boundary.py"
+    "robin/gateway/tests/test_runtime_boundary.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -2858,11 +2858,11 @@
    "kind": "event",
    "expectedBehavior": "Inspect the ready event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_queue_state.py",
-    "apps/bots/music-py/tests/test_runtime_boundary.py"
+    "robin/gateway/tests/test_queue_state.py",
+    "robin/gateway/tests/test_runtime_boundary.py"
    ],
    "status": "verified",
    "decisionReason": "on_ready identity verification, guild queue restore and trimmed tree sync. Evidence: test_snapshot_round_trip (queue persistence); test_sql_snapshot_roundtrip_retains_later_track."
@@ -2876,12 +2876,12 @@
    "kind": "event",
    "expectedBehavior": "Inspect the voice_state_update event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py",
-    "apps/bots/music-py/src/queue_state.py"
+    "robin/gateway/src/main.py",
+    "robin/gateway/src/queue_state.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_runtime_boundary.py",
-    "apps/bots/music-py/tests/test_queue_state.py"
+    "robin/gateway/tests/test_runtime_boundary.py",
+    "robin/gateway/tests/test_queue_state.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -2895,10 +2895,10 @@
    "kind": "event",
    "expectedBehavior": "Inspect the timeout event callback for effects, permissions, persistence, and failure behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_runtime_boundary.py"
+    "robin/gateway/tests/test_runtime_boundary.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -2912,11 +2912,11 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /play to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_music_service.py",
-    "apps/bots/music-py/tests/test_media_cache.py"
+    "robin/gateway/tests/test_music_service.py",
+    "robin/gateway/tests/test_media_cache.py"
    ],
    "status": "verified",
    "decisionReason": "/play URL/search resolution and playback entry. Evidence: test_is_safe_url_ssrf_protection; test_actual_playback_entry_uses_cache_hit_without_network_resolution."
@@ -2930,10 +2930,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /pause to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_runtime_boundary.py"
+    "robin/gateway/tests/test_runtime_boundary.py"
    ],
    "status": "verified",
    "decisionReason": "Pause freezes the offset clock. Evidence: test_pause_freezes_offset_and_resume_restarts_clock; test_snapshot_does_not_advance_frozen_pause_offset."
@@ -2947,10 +2947,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /resume to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_runtime_boundary.py"
+    "robin/gateway/tests/test_runtime_boundary.py"
    ],
    "status": "verified",
    "decisionReason": "Resume restarts the clock from the frozen offset. Evidence: test_pause_freezes_offset_and_resume_restarts_clock."
@@ -2964,10 +2964,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /skip to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_queue_state.py"
+    "robin/gateway/tests/test_queue_state.py"
    ],
    "status": "verified",
    "decisionReason": "Skip advances the queue. Evidence: test_advance_plain_stops_at_end."
@@ -2981,11 +2981,11 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /stop to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_queue_state.py",
-    "apps/bots/music-py/tests/test_music_service.py"
+    "robin/gateway/tests/test_queue_state.py",
+    "robin/gateway/tests/test_music_service.py"
    ],
    "status": "verified",
    "decisionReason": "Stop clears the queue and teardown persists state. Evidence: test_advance_plain_stops_at_end; test_queue_state_persistence_contract."
@@ -2999,11 +2999,11 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /queue to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_queue_state.py",
-    "apps/bots/music-py/tests/test_music_service.py"
+    "robin/gateway/tests/test_queue_state.py",
+    "robin/gateway/tests/test_music_service.py"
    ],
    "status": "verified",
    "decisionReason": "Queue listing reads the persisted queue snapshot. Evidence: test_snapshot_round_trip; test_queue_state_persistence_contract."
@@ -3017,10 +3017,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /nowplaying to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_music_service.py"
+    "robin/gateway/tests/test_music_service.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -3034,11 +3034,11 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /shuffle to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_queue_state.py",
-    "apps/bots/music-py/tests/test_music_service.py"
+    "robin/gateway/tests/test_queue_state.py",
+    "robin/gateway/tests/test_music_service.py"
    ],
    "status": "verified",
    "decisionReason": "Shuffle keeps the current track first. Evidence: test_shuffle_keeps_current_first; test_shuffle_preserves_current_track."
@@ -3052,10 +3052,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /loop to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_queue_state.py"
+    "robin/gateway/tests/test_queue_state.py"
    ],
    "status": "verified",
    "decisionReason": "Loop modes off/track/queue. Evidence: test_loop_modes."
@@ -3069,10 +3069,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /volume to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_music_service.py"
+    "robin/gateway/tests/test_music_service.py"
    ],
    "status": "verified",
    "decisionReason": "Volume clamping 0-150. Evidence: test_volume_and_position_clamping."
@@ -3086,11 +3086,11 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /seek to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py",
-    "apps/bots/music-py/src/queue_state.py"
+    "robin/gateway/src/main.py",
+    "robin/gateway/src/queue_state.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_runtime_boundary.py"
+    "robin/gateway/tests/test_runtime_boundary.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -3104,10 +3104,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /autoplay to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_music_service.py"
+    "robin/gateway/tests/test_music_service.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -3121,10 +3121,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /claimmaster to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_music_service.py"
+    "robin/gateway/tests/test_music_service.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -3138,10 +3138,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /addmaster to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_music_service.py"
+    "robin/gateway/tests/test_music_service.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -3155,10 +3155,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /removemaster to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_music_service.py"
+    "robin/gateway/tests/test_music_service.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -3172,10 +3172,10 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /masters to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_music_service.py"
+    "robin/gateway/tests/test_music_service.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -3189,11 +3189,11 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /remove to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py",
-    "apps/bots/music-py/src/queue_state.py"
+    "robin/gateway/src/main.py",
+    "robin/gateway/src/queue_state.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_queue_state.py"
+    "robin/gateway/tests/test_queue_state.py"
    ],
    "status": "replaced",
    "decisionReason": "approved: docs/product/legacy-decisions.md"
@@ -3207,11 +3207,11 @@
    "kind": "command",
    "expectedBehavior": "Read the source handler for /disconnect to establish outcomes, permissions, persistence, and error behavior.",
    "targetPaths": [
-    "apps/bots/music-py/src/main.py"
+    "robin/gateway/src/main.py"
    ],
    "testReferences": [
-    "apps/bots/music-py/tests/test_media_cache.py",
-    "apps/bots/music-py/tests/test_runtime_boundary.py"
+    "robin/gateway/tests/test_media_cache.py",
+    "robin/gateway/tests/test_runtime_boundary.py"
    ],
    "status": "verified",
    "decisionReason": "Voice teardown clears playback and keeps cached media safe. Evidence: test_hit_and_bounded_lru_preserve_active_audio (cache teardown boundary); runtime boundary tests cover voice/player teardown."

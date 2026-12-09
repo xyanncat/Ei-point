@@ -10,12 +10,12 @@ The six current identities are Kafka, Cyrene, Robin, Cipher, SilverWolf, and Him
 
 | Bot | Main function | Command source |
 |---|---|---|
-| [Kafka](#kafka) | Security, moderation, audit/event logging | `apps/bots/kafka/src/index.ts`, security and moderation command modules |
-| [Cyrene](#cyrene) | Mention chat, persona and conversation state, TTS | `apps/bots/ai/src/commands.ts`, `apps/bots/ai/src/tts.ts` |
-| [Robin](#robin) | Music search, playback, voice and queue management | `apps/bots/music-py/src/main.py` |
-| [Cipher](#cipher) | Service catalog, orders, payment claims, settlement, referrals | `apps/bots/commerce/src/commands.ts` |
-| [SilverWolf](#silverwolf) | Rank readout, cards, games, inventory, market and trades | `apps/bots/community/src/commands.ts` |
-| [Himiko](#himiko) | Welcome/leave, XP, levels, leaderboard, embed previews and announcements | `apps/bots/himiko/src/community-commands.ts`, `apps/bots/himiko/src/commands.ts` |
+| [Kafka](#kafka) | Security, moderation, audit/event logging | `kafka/gateway/src/index.ts`, security and moderation command modules |
+| [Cyrene](#cyrene) | Mention chat, persona and conversation state, TTS | `cyrene/gateway/src/commands.ts`, `cyrene/gateway/src/tts.ts` |
+| [Robin](#robin) | Music search, playback, voice and queue management | `robin/gateway/src/main.py` |
+| [Cipher](#cipher) | Service catalog, orders, payment claims, settlement, referrals | `cipher/gateway/src/commands.ts` |
+| [SilverWolf](#silverwolf) | Rank readout, cards, games, inventory, market and trades | `silver-wolf/gateway/src/commands.ts` |
+| [Himiko](#himiko) | Welcome/leave, XP, levels, leaderboard, embed previews and announcements | `himiko/gateway/src/community-commands.ts`, `himiko/gateway/src/commands.ts` |
 
 ## Kafka
 

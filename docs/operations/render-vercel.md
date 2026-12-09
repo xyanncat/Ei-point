@@ -15,13 +15,18 @@ connected bot stays awake without a pinger.
 
 | Account | Service | Blueprint | Health path |
 |---|---|---|---|
-| 1 | Kafka (security/moderation) | `infra/render/bot-kafka.yaml` | `/health/live` |
-| 2 | Himeko (community) | `infra/render/bot-himiko.yaml` | `/health/live` |
-| 3 | SilverWolf (cards/economy) | `infra/render/bot-community.yaml` | `/health/live` |
-| 4 | Cipher (commerce) | `infra/render/bot-commerce.yaml` | `/health/live` |
-| 5 | API **+ job worker** | `infra/render/api.yaml` | `/healthz` |
+| 1 | Kafka (security/moderation) | `kafka/render.yaml` | `/health/live` |
+| 2 | Himiko (community) | `himiko/render.yaml` | `/health/live` |
+| 3 | SilverWolf (cards/economy) | `silver-wolf/render.yaml` | `/health/live` |
+| 4 | Cipher (commerce) | `cipher/render.yaml` | `/health/live` |
+| 5 | API **+ job worker** | `website/render.yaml` | `/healthz` |
 | Phone | Cyrene + Piper, Robin | [phone-hosting](phone-hosting.md) | local |
 | Vercel | Next.js website | dashboard | — |
+
+Every blueprint lives in the root it deploys. `cyrene/render.yaml` exists so
+the Cyrene root is self-contained, but Cyrene is not provisioned on Render yet:
+it still runs from the phone until the free-plan phases in
+`docs/audits/2026-11-28-seven-root-render-plan.md` are complete.
 
 ## Render setup
 
@@ -45,7 +50,7 @@ API service specifics:
 
 ## Vercel setup
 
-1. Import the repository, set **Root Directory** to `apps/dashboard`.
+1. Import the repository, set **Root Directory** to `website/dashboard`.
 2. Install command: `cd ../.. && corepack pnpm install --frozen-lockfile`
    Build command: `cd ../.. && corepack pnpm --filter @ei-point/dashboard build`
 3. Environment variables:

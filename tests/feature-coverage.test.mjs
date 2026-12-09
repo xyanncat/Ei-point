@@ -11,7 +11,7 @@ const row = (overrides = {}) => ({
   sourceSymbol: "/one",
   kind: "command",
   expectedBehavior: "A concrete behavior statement.",
-  targetPaths: ["apps/api/src/app.ts"],
+  targetPaths: ["website/api/src/app.ts"],
   testReferences: ["tests/phase4/commerce.test.mjs"],
   status: "implemented-unverified",
   decisionReason: "",

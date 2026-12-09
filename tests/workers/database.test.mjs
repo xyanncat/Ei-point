@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { createServer } from "node:net";
 import pg from "pg";
 import EmbeddedPostgres from "../helpers/embedded-postgres.mjs";
-import { scheduleCommerceExpiry, SUPPORTED_LEASE_SQL, runCommerceExpiry, recoverExhaustedJobs, publishWorkerHeartbeat } from "../../apps/workers/dist/jobs.js";
+import { scheduleCommerceExpiry, SUPPORTED_LEASE_SQL, runCommerceExpiry, recoverExhaustedJobs, publishWorkerHeartbeat } from "../../website/workers/dist/jobs.js";
 let server, pool;
 before(
   async () => {

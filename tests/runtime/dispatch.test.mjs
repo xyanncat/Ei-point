@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dispatchGuildCommand } from '../../packages/flow/dist/discord-dispatch.js';
-import { createWorkGate, createInteractionClaims } from '../../packages/flow/dist/capacity.js';
-import { communityCommandPermissionDenial } from '../../apps/bots/community/dist/authorization.js';
+import { dispatchGuildCommand } from '../../shared/flow/dist/discord-dispatch.js';
+import { createWorkGate, createInteractionClaims } from '../../shared/flow/dist/capacity.js';
+import { communityCommandPermissionDenial } from '../../silver-wolf/gateway/dist/authorization.js';
 
 function fixture(guildId='guild') {
   const events=[];

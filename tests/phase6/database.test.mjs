@@ -6,8 +6,8 @@ import { join } from 'node:path';
 import { createServer } from 'node:net';
 import pg from 'pg';
 import EmbeddedPostgres from '../helpers/embedded-postgres.mjs';
-import * as games from '../../packages/modules/games/dist/index.js';
-import * as community from '../../packages/modules/community/dist/index.js';
+import * as games from '../../shared/modules/games/dist/index.js';
+import * as community from '../../shared/modules/community/dist/index.js';
 
 let server, pool;
 const guild = '100000000000000001', alice = '200000000000000001', bob = '200000000000000002', eve = '200000000000000003';
@@ -201,7 +201,7 @@ test('cross-guild purchase and unauthorized trade accept cannot mutate cards', a
   assert.equal((await economy().inventory(guild, alice))[0].instanceId, card.instanceId);
 });
 test('Discord command dispatch acknowledges before work and restricts admin commands', async () => {
-  const bot = await import('../../apps/bots/community/dist/commands.js').catch(() => ({}));
+  const bot = await import('../../silver-wolf/gateway/dist/commands.js').catch(() => ({}));
   assert.equal(typeof bot.respondToCommand, 'function', 'Phase 6 needs a usable Discord command handler');
   const registered = new Set(bot.commandDefinitions.map(command => command.toJSON().name));
   for (const name of ['cardinfo', 'cardstats', 'play', 'deck', 'hand', 'score']) assert.ok(registered.has(name), `community bot must register legacy ${name}`);
@@ -224,7 +224,7 @@ test('Discord command dispatch acknowledges before work and restricts admin comm
   assert.match(messages.at(-1), /Rounds: 1/);
 });
 test('sell cancel is reachable, owner-scoped and race-safe against a concurrent buy', async () => {
-  const bot = await import('../../apps/bots/community/dist/commands.js').catch(() => ({}));
+  const bot = await import('../../silver-wolf/gateway/dist/commands.js').catch(() => ({}));
   const registered = new Set(bot.commandDefinitions.map(command => command.toJSON().name));
   assert.ok(registered.has('sell'), 'sell must stay registered');
   assert.ok(!registered.has('unlist'), 'unlist must remain unregistered');
@@ -278,7 +278,7 @@ test('opening an unaffordable pack rolls back minted cards and supply counters',
 });
 test('outbox delivery persists success and does not redeliver completed notifications', async () => {
   await registerDeliveryGuild();
-  const { deliverCommunityMessages } = await import('../../packages/flow/dist/community-outbox.js');
+  const { deliverCommunityMessages } = await import('../../shared/flow/dist/community-outbox.js');
   await members().configure(guild, { welcomeChannelId: bob });
   await members().memberEvent({ guildId: guild, userId: alice, guildName: 'Test', memberCount: 1, event: 'join', key: 'event' });
   const sent = [];
@@ -288,7 +288,7 @@ test('outbox delivery persists success and does not redeliver completed notifica
 });
 test('outbox delivery failures retain the event with bounded retry diagnostics', async () => {
   await registerDeliveryGuild();
-  const { deliverCommunityMessages } = await import('../../packages/flow/dist/community-outbox.js');
+  const { deliverCommunityMessages } = await import('../../shared/flow/dist/community-outbox.js');
   await members().configure(guild, { welcomeChannelId: bob });
   await members().memberEvent({ guildId: guild, userId: alice, guildName: 'Test', memberCount: 1, event: 'join', key: 'event' });
   assert.equal(await deliverCommunityMessages(pool, [guild], async () => { throw new Error('private-provider-detail'); }, 'himiko'), 0);
@@ -305,7 +305,7 @@ const claimNotification = (key, payload) =>
 
 test('commerce staff notifications deliver durably and are never redelivered', async () => {
   await registerDeliveryGuild();
-  const { deliverCommerceNotifications } = await import('../../packages/flow/dist/community-outbox.js');
+  const { deliverCommerceNotifications } = await import('../../shared/flow/dist/community-outbox.js');
   await claimNotification('test-claim-1', { orderId: 'RP-TEST01', buyerId: alice, serviceName: 'Membership', amountMinor: 70000, method: 'upi', proofRef: 'upi:123456789012' });
   const sent = [];
   assert.equal(await deliverCommerceNotifications(pool, [guild], async (payload, nonce) => sent.push({ payload, nonce }), 'himiko'), 1);
@@ -318,7 +318,7 @@ test('commerce staff notifications deliver durably and are never redelivered', a
 
 test('failed commerce notification delivery retries after restart and honors the orders preference', async () => {
   await registerDeliveryGuild();
-  const { deliverCommerceNotifications } = await import('../../packages/flow/dist/community-outbox.js');
+  const { deliverCommerceNotifications } = await import('../../shared/flow/dist/community-outbox.js');
   await claimNotification('test-claim-2', { orderId: 'RP-TEST02', buyerId: alice });
   assert.equal(await deliverCommerceNotifications(pool, [guild], async () => { throw new Error('provider down'); }, 'himiko'), 0);
   const failed = (await pool.query(`SELECT published,attempts,last_error FROM ops.outbox WHERE correlation_id='test-claim-2'`)).rows[0];

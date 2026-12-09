@@ -1,0 +1,61 @@
+# Render Blueprint — cyrene (AI chat, persona, voice)
+# One always-on free service per workspace. See docs/operations/render-vercel.md.
+services:
+  - type: web
+    name: ei-point-cyrene
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: .
+    dockerfilePath: ./cyrene/gateway/Dockerfile
+    healthCheckPath: /health/live
+    envVars:
+      - key: BOT_KEY
+        value: cyrene
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GUILD_ALLOWLIST
+        sync: false
+      - key: EI_POINT_OWNER_ID
+        sync: false
+      - key: DASHBOARD_MASTER_IDS
+        sync: false
+      # Chat provider. The bot refuses to start without a primary URL and model.
+      - key: AI_PROVIDER_PRIMARY
+        sync: false
+      - key: AI_PROVIDER_PRIMARY_MODEL
+        sync: false
+      - key: AI_PROVIDER_PRIMARY_KEY
+        sync: false
+      - key: AI_PROVIDER_FALLBACK
+        sync: false
+      - key: AI_PROVIDER_FALLBACK_MODEL
+        sync: false
+      - key: AI_PROVIDER_FALLBACK_KEY
+        sync: false
+      - key: AI_MAX_TOKENS
+        sync: false
+      - key: AI_DEADLINE_MS
+        value: "60000"
+      - key: AI_DAILY_BUDGET_TOKENS
+        value: "25000"
+      # Speech provider.
+      - key: TTS_PROVIDER
+        sync: false
+      - key: TTS_PROVIDER_URL
+        sync: false
+      - key: TTS_PROVIDER_KEY
+        sync: false
+      - key: GOOGLE_TTS_API_KEY
+        sync: false
+      # Persona memory: point this at a mounted secret file, keep the file out of Git.
+      - key: CYRENE_PERSONA_MEMORY_PATH
+        value: /etc/secrets/cyrene-persona.md
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
+      - key: BOT_ACTIVE_POLL_SECONDS
+        value: "5"
+      - key: BOT_IDLE_POLL_SECONDS
+        value: "900"

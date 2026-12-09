@@ -95,18 +95,18 @@ test('definition comparison ignores scope IDs but catches contract changes', () 
 
 test('active bot sources register globally and never write guild-scoped commands', () => {
   const bots = [
-    'apps/bots/ai/src/index.ts',
-    'apps/bots/kafka/src/index.ts',
-    'apps/bots/commerce/src/index.ts',
-    'apps/bots/community/src/index.ts',
-    'apps/bots/himiko/src/index.ts',
+    'cyrene/gateway/src/index.ts',
+    'kafka/gateway/src/index.ts',
+    'cipher/gateway/src/index.ts',
+    'silver-wolf/gateway/src/index.ts',
+    'himiko/gateway/src/index.ts',
   ];
   for (const path of bots) {
     const text = readFileSync(fileURLToPath(new URL(`../../${path}`, import.meta.url)), 'utf8');
     assert.ok(!text.includes('applicationGuildCommands'), `${path} must not register guild commands`);
     assert.ok(text.includes('Routes.applicationCommands'), `${path} must register global commands`);
   }
-  const robin = readFileSync(fileURLToPath(new URL('../../apps/bots/music-py/src/main.py', import.meta.url)), 'utf8');
+  const robin = readFileSync(fileURLToPath(new URL('../../robin/gateway/src/main.py', import.meta.url)), 'utf8');
   assert.match(robin, /tree\.sync\(\)/);
   assert.match(robin, /clear_commands\(guild=/);
 });

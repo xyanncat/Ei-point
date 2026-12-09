@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { createServer } from 'node:net';
 import pg from 'pg';
 import EmbeddedPostgres from '../helpers/embedded-postgres.mjs';
-import { CLAIM_DUE_EXPIRY_SQL, RETRY_EXPIRY_SQL, CLEAR_EXPIRY_SQL, SUPERSEDE_OLDER_SQL, expiryBackoffSeconds } from '../../packages/modules/moderation/dist/index.js';
+import { CLAIM_DUE_EXPIRY_SQL, RETRY_EXPIRY_SQL, CLEAR_EXPIRY_SQL, SUPERSEDE_OLDER_SQL, expiryBackoffSeconds } from '../../shared/modules/moderation/dist/index.js';
 
 let server, pool;
 const guild = '300000000000000001', actor = '300000000000000002', subject = '300000000000000003';

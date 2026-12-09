@@ -197,29 +197,43 @@ pnpm test:phase4
 pnpm test:phase6
 ```
 
-The music service has Python unit tests under `apps/bots/music-py/tests/`. Commands that require PostgreSQL or provider credentials need those services/configuration.
+The music service has Python unit tests under `robin/gateway/tests/`. Commands that require PostgreSQL or provider credentials need those services/configuration.
 
 ### Repository map
 
+The repository is split into seven independent deployable roots plus one shared
+tree. Each root carries its own source, Dockerfile, Render blueprint, README
+and env example, so a bot can be worked on without disturbing the others.
+
 ```text
-apps/
+website/               API, dashboard and job worker (the public site)
   api/                 Fastify API, authentication, commerce and readiness
   dashboard/           Next.js public site and dashboard
-  bots/                Discord gateways and the Python music service
   workers/             Background jobs, outbox, and maintenance work
-packages/
+kafka/                 Security and moderation bot
+  gateway/             Discord gateway
+  security/            Lockdown, snapshots, trust (build-time library)
+  moderation/          Cases, sanctions, expiry (build-time library)
+himiko/                Community bot: welcome/leave, XP, announcements
+silver-wolf/           Cards, trades and the community economy
+robin/                 Music bot (Python) and its capacity benchmark
+cipher/                Commerce: orders, payments, claims, settlement
+cyrene/                AI chat, persona and voice, plus fine-tuning tooling
+shared/                Libraries consumed by more than one root
   flow/                Shared lifecycle, authorization and runtime controls
-  modules/              Domain logic for AI, commerce, games, moderation, music, security, TTS
+  modules/              Domain logic for AI, commerce, games, moderation, security, TTS
   contracts/            Shared API and event contracts
 infra/
   postgres/             Migrations, roles and database bootstrap
-  docker/               Local and production Compose definitions
-  backup/               Backup images, scripts, verification and restore helpers
 docs/
   acceptance/           Recorded acceptance status and evidence
   audits/               Source inventory and remediation tracking
   operations*.md        Deployment, rollback, backup and recovery runbooks
 ```
+
+Each root's `README.md` documents its packages, its own env example and how it
+deploys. CI rebuilds only the roots whose build inputs changed; see
+`scripts/changed-roots.mjs`.
 
 ## ⛭ Operations
 

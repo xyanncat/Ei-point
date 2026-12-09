@@ -15,7 +15,6 @@ test("the gate plan keeps required and recorded gates distinct", () => {
     "node-runtime",
     "pnpm-toolchain",
     "python-music",
-    "python-pocket",
     "feature-coverage",
     "feature-coverage-release",
     "openapi-sync",
@@ -77,9 +76,11 @@ test("the CI workflow exists and runs every mandatory gate with a frozen lockfil
   assert.match(yaml, /pnpm install --frozen-lockfile/);
   for (const command of ["pnpm test", "pnpm typecheck", "pnpm lint", "pnpm build", "test:browser", "check-feature-coverage.mjs", "check-openapi-sync.mjs", "unittest discover"])
     assert.ok(yaml.includes(command), `workflow must run: ${command}`);
-  // Render images must build in Linux CI (Compose was retired).
-  assert.match(yaml, /docker build -f apps\/api\/Dockerfile/);
-  assert.match(yaml, /docker build -f apps\/bots\/kafka\/Dockerfile/);
+  // Render images must build in Linux CI (Compose was retired). The build is
+  // matrix-driven: a change to one root must not rebuild the other six.
+  assert.match(yaml, /docker build -f \$\{\{ matrix\.dockerfile \}\}/);
+  assert.match(yaml, /fromJSON\(needs\.changes\.outputs\.matrix\)/);
+  assert.match(yaml, /changed-roots\.mjs/);
   assert.doesNotMatch(yaml, /docker compose/);
 });
 
@@ -102,7 +103,7 @@ test("the evidence bundle classifies dirty state from observed paths that exist"
       continue;
     }
     assert.ok(existsSync(entry.path), `dirty path must exist on disk: ${entry.path}`);
-    assert.ok(["untracked", "line-ending-only", "content-modified"].includes(entry.kind), `unexpected kind: ${entry.kind}`);
+    assert.ok(["untracked", "line-ending-only", "content-modified", "renamed"].includes(entry.kind), `unexpected kind: ${entry.kind}`);
   }
   assert.match(evidence.dirtyStateNote, /Derived from observed state|^clean$/);
   assert.equal(evidence.verifierExitCode, 0);

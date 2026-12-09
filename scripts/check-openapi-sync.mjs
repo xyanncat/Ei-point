@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // API/schema compatibility (§10A): regenerate the dashboard API contract from
-// apps/api/src/openapi.json and fail when the checked-in contract would change
+// website/api/src/openapi.json and fail when the checked-in contract would change
 // (ignoring line-ending-only differences). The working file is always restored.
 import { readFile, writeFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
@@ -8,7 +8,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const contract = resolve(root, "packages/contracts/src/dashboard-api.ts");
+const contract = resolve(root, "shared/contracts/src/dashboard-api.ts");
 const normalize = (text) => text.replace(/\r\n/gu, "\n");
 
 function generate() {
@@ -34,11 +34,11 @@ async function main() {
     }
     const after = await readFile(contract, "utf8");
     if (normalize(before) !== normalize(after)) {
-      console.error("Dashboard API contract is out of sync with apps/api/src/openapi.json; run pnpm generate:dashboard-api and commit the result.");
+      console.error("Dashboard API contract is out of sync with website/api/src/openapi.json; run pnpm generate:dashboard-api and commit the result.");
       process.exitCode = 1;
       return;
     }
-    console.log("Dashboard API contract matches apps/api/src/openapi.json (content compared, line endings ignored).");
+    console.log("Dashboard API contract matches website/api/src/openapi.json (content compared, line endings ignored).");
   } finally {
     await writeFile(contract, before);
   }

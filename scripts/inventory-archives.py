@@ -103,14 +103,17 @@ def file_hash(path):
         for block in iter(lambda:stream.read(1024*1024),b""): digest.update(block)
     return digest.hexdigest()
 
+BOT_SOURCE_ROOTS=("kafka/gateway","kafka/security","kafka/moderation","himiko/gateway","silver-wolf/gateway","robin/gateway","cipher/gateway","cyrene/gateway")
+
 def targets(parser):
     result=[]
-    for path in sorted((ROOT/"apps/bots").rglob("*")):
-        if not path.is_file(): continue
-        relative=path.relative_to(ROOT).as_posix()
-        if excluded(relative) or path.suffix.lower() not in JS_EXTENSIONS|{".py"} or "tests" in path.parts or ".test." in path.name: continue
-        for symbol in parser.analyze(relative,path.read_text(encoding="utf-8-sig")).get("symbols",[]):
-            result.append({"file":relative,**symbol})
+    for root in BOT_SOURCE_ROOTS:
+        for path in sorted((ROOT/root).rglob("*")):
+            if not path.is_file(): continue
+            relative=path.relative_to(ROOT).as_posix()
+            if excluded(relative) or path.suffix.lower() not in JS_EXTENSIONS|{".py"} or "tests" in path.parts or ".test." in path.name: continue
+            for symbol in parser.analyze(relative,path.read_text(encoding="utf-8-sig")).get("symbols",[]):
+                result.append({"file":relative,**symbol})
     return result
 
 def scan_archive(path,parser,target_index):

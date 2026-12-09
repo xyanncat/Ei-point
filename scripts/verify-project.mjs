@@ -25,8 +25,7 @@ export function gatePlan(pinned) {
   return [
     { id: "node-runtime", label: "pinned Node runtime (.nvmrc)", kind: "runtime", mandatory: true, pinned },
     { id: "pnpm-toolchain", label: "pnpm toolchain", command: "pnpm", args: ["--version"], mandatory: true, tool: "pnpm", expectStdout: /^9\./ },
-    { id: "python-music", label: "music bot unit tests", command: "python", args: ["-m", "unittest", "discover", "-s", "apps/bots/music-py/tests", "-p", "test_*.py"], mandatory: true, tool: "python" },
-    { id: "python-pocket", label: "Pocket TTS service unit tests", command: "python", args: ["-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"], cwd: "apps/services/pocket-tts", mandatory: true, tool: "python" },
+    { id: "python-music", label: "music bot unit tests", command: "python", args: ["-m", "unittest", "discover", "-s", "robin/gateway/tests", "-p", "test_*.py"], mandatory: true, tool: "python" },
     { id: "feature-coverage", label: "legacy feature coverage (structural)", command: "node", args: ["scripts/check-feature-coverage.mjs", "--mode", "structural"], mandatory: true },
     // §10A: strict release coverage. The legacy map is fully reconciled
     // (86 verified + 93 approved replacements) and this gate passes; it is
@@ -37,7 +36,7 @@ export function gatePlan(pinned) {
     { id: "typecheck", label: "workspace typecheck", command: "pnpm", args: ["typecheck"], mandatory: true, timeoutMs: 1_500_000 },
     { id: "browser", label: "browser acceptance", command: "pnpm", args: ["test:browser"], mandatory: true, timeoutMs: 1_800_000 },
     { id: "npm-audit", label: "npm production advisories (recorded, triaged)", command: "pnpm", args: ["audit", "--prod", "--json"], mandatory: false },
-    { id: "python-audit", label: "python dependency advisories (recorded, triaged)", command: "python", args: ["-m", "pip_audit", "-r", "apps/bots/music-py/requirements.txt"], mandatory: false, tool: "python" },
+    { id: "python-audit", label: "python dependency advisories (recorded, triaged)", command: "python", args: ["-m", "pip_audit", "-r", "robin/gateway/requirements.txt"], mandatory: false, tool: "python" },
     { id: "container-scan", label: "container/OS image scan", kind: "external", mandatory: false },  ];
 }
 

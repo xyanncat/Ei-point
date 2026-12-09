@@ -30,10 +30,10 @@ Rows: `Ei Paradise.zip :: Ei Paradise/bots/cipher/src/commands/paymentqr.js :: p
 
 Legacy `/paymentqr` conjured an in-chat UPI payment QR for a service. The approved surface replaces this
 with the authenticated order flow: `/orders create` builds the UPI payload (`buildUpiPayload` in
-`packages/modules/commerce`) and the dashboard checkout renders the scannable QR/resume page from the same
+`shared/modules/commerce`) and the dashboard checkout renders the scannable QR/resume page from the same
 order. The standalone QR command is retired.
 
-Evidence: `apps/bots/commerce/src/commands.test.ts` "Discord checkout fails closed before database access
+Evidence: `cipher/gateway/src/commands.test.ts` "Discord checkout fails closed before database access
 when payee is missing or invalid"; `tests/phase4/commerce.test.mjs` "real PG authoritative checkout, token
 claim, concurrent settlement and monthly referral persist exactly once".
 
@@ -46,7 +46,7 @@ endpoint. The replacement is the fleet observability contract: per-bot `/health/
 the `ops.service_status` heartbeat, and the dashboard overview (which now carries registration/guild
 state). The bot-local diagnostics endpoint is retired.
 
-Evidence: `apps/api/src/dashboard.test.ts` "stale heartbeat never appears healthy, and database errors
+Evidence: `website/api/src/dashboard.test.ts` "stale heartbeat never appears healthy, and database errors
 contain no secrets"; `tests/operations/watchdog.test.mjs` "watchdog scopes canonical fleet, bounds
 restarts, reports missing/no-health services, honors grace and consumes disk hold".
 
@@ -58,7 +58,7 @@ Legacy let any caller check a referral code's validity. Referral codes are now v
 inside authenticated Discord flows (`/referral redeem`, `/orders create`), so code validity is never
 exposed to anonymous probes.
 
-Evidence: `apps/bots/commerce/src/commands.test.ts` "a redeemed referral is attached to one order and
+Evidence: `cipher/gateway/src/commands.test.ts` "a redeemed referral is attached to one order and
 consumed in the same transaction".
 
 ### A4. Legacy `api.test.js` stream scaffolding → replaced by the current commerce suites
@@ -69,7 +69,7 @@ Rows: `Ei Paradise.zip :: Ei Paradise/bots/cipher/test/api.test.js :: data@79`, 
 These rows are the legacy test file's hand-rolled HTTP stream callbacks, not runtime behaviors. The
 suite is retired; equivalent (stronger) coverage lives in the current API tests against the real routes.
 
-Evidence: `apps/api/src/commerce-routes.test.ts` (11 tests incl. "public creation requires exact allowed
+Evidence: `website/api/src/commerce-routes.test.ts` (11 tests incl. "public creation requires exact allowed
 Origin before database access"); `tests/phase4/commerce.test.mjs`.
 
 ### A5. Gateway diagnostics listeners → replaced by fleet supervision
@@ -104,10 +104,10 @@ missing/no-health services, honors grace and consumes disk hold"; `tests/runtime
 Rows: `Ei Paradise.zip :: Ei Paradise/bots/hu-tao/src/commands/userinfo.js :: userinfo@6`
 
 The approved shared surface is exactly `/botinfo`, `/ping`, `/about` (asserted by
-`packages/modules/bot-ui/src/index.test.ts` "common command list contains the three shared commands").
+`shared/modules/bot-ui/src/index.test.ts` "common command list contains the three shared commands").
 Member detail is provided by Discord's native profile UI; the command is retired.
 
-Evidence: `packages/modules/bot-ui/src/index.test.ts`.
+Evidence: `shared/modules/bot-ui/src/index.test.ts`.
 
 ### B2. `guildMemberUpdate` bot screening → replaced by the welcome pipeline
 
@@ -117,7 +117,7 @@ Legacy screened pending bot arrivals (pending → activated announcements). The 
 announce bot arrivals: member events flow through Himiko's durable welcome/leave delivery only.
 
 Evidence: `tests/phase6/database.test.mjs` "welcome and leave templates persist and deduplicate durable
-notifications"; `apps/bots/himiko/src/delivery.test.ts` "announcement requires durable intent before
+notifications"; `himiko/gateway/src/delivery.test.ts` "announcement requires durable intent before
 sending and never replays a duplicate".
 
 Note: the legacy bot-arrival announcement and embed→plaintext degradation facets of `guildMemberAdd` are
@@ -134,15 +134,15 @@ Rows:
 - `EI-point.zip :: EI-point/bots/cyrene/src/commands/model.ts :: model@17`
 - `EI-point.zip :: EI-point/bots/cyrene/src/commands/reset.ts :: reset@9`
 
-The approved surface invokes chat by tagging Cyrene (mention handler in `apps/bots/ai/src/index.ts`); the
-orphaned `/ask`-family definitions in `apps/bots/ai/src/commands.ts` are intentionally unregistered.
+The approved surface invokes chat by tagging Cyrene (mention handler in `cyrene/gateway/src/index.ts`); the
+orphaned `/ask`-family definitions in `cyrene/gateway/src/commands.ts` are intentionally unregistered.
 Provider/model selection moved to the dashboard AI module fields (`cyreneModel`, `assistantModel`) in the
 control contract. Conversation memory is bounded by caps and persisted summaries in
 `@ei-point/module-ai`; there is no user-facing reset.
 
-Evidence: `packages/modules/ai/src/index.test.ts` "uses primary, falls back on failure", "returns
+Evidence: `shared/modules/ai/src/index.test.ts` "uses primary, falls back on failure", "returns
 persisted summary and bounds extractive memory"; `tests/ai/database.test.mjs` "concurrent requests reserve
-budget before providers and only one fits"; `apps/api/src/control-routes.test.ts` "community
+budget before providers and only one fits"; `website/api/src/control-routes.test.ts` "community
 configuration maps every supported field and preserves unsupported settings as pending".
 
 ### C2. Niko-Robin `/search` → replaced by the gated Cyrene `/search`
@@ -154,7 +154,7 @@ The legacy AI search assistant (provider-backed answers) is retired. The approve
 external/web search source is wired), sharing the mention conversation memory, daily token budget and
 provider router.
 
-Evidence: `apps/bots/ai/src/tts.test.ts` "replies with the search answer and passes the query through
+Evidence: `cyrene/gateway/src/tts.test.ts` "replies with the search answer and passes the query through
 unchanged" and "asks for a question instead of calling the AI for an empty query";
 `tests/ai/database.test.mjs` "Cyrene /search answers through the AI conversation contract, not a stub" and
 "Cyrene /search reports an honest unavailable state and records nothing".
@@ -162,7 +162,7 @@ unchanged" and "asks for a question instead of calling the AI for an empty query
 ## D. EI-point — SilverWolf game surface
 
 The approved surface is `/rank`, `/cards`, `/inventory`, `/balance`, `/packs`, `/open`, `/buy`, `/sell`,
-`/market`, `/trade` (enforced by the allowlist in `apps/bots/community/src/index.ts`). The following
+`/market`, `/trade` (enforced by the allowlist in `silver-wolf/gateway/src/index.ts`). The following
 legacy commands are retired from the public surface; the game engine and data model remain internal where
 needed by the approved flows and migrations.
 
@@ -198,7 +198,7 @@ Rows: `EI-point.zip :: EI-point/bots/luffy/src/commands/deck.ts :: deck@6`; `...
 The casino five-card draw surface is retired. The engine and persisted rounds remain for safe persistence
 and migration (the legacy game state must keep loading).
 
-Evidence: `packages/modules/games/src/index.test.ts` "creates a unique 52-card deck and deals two
+Evidence: `shared/modules/games/src/index.test.ts` "creates a unique 52-card deck and deals two
 five-card hands", "evaluates a wheel straight flush and resolves tiebreakers";
 `tests/phase6/database.test.mjs` "card inspection stays within the guild and the legacy five-card game
 persists concurrent rounds".
@@ -211,11 +211,11 @@ Rows: `EI-point.zip :: EI-point/bots/sanji/src/commands/logconfig.ts :: logconfi
 `.../setlogchannel.ts :: setlogchannel@8`
 
 The logging module's channel and six category toggles are dashboard-managed fields
-(`log_channel`, `events.*` in `apps/api/src/control-routes.ts` MODULE_FIELDS). The logging streams
+(`log_channel`, `events.*` in `website/api/src/control-routes.ts` MODULE_FIELDS). The logging streams
 themselves are fixed and validated.
 
-Evidence: `apps/api/src/control-routes.test.ts` "community configuration maps every supported field and
-preserves unsupported settings as pending"; `packages/modules/logging/src/index.test.ts` "accepts only
+Evidence: `website/api/src/control-routes.test.ts` "community configuration maps every supported field and
+preserves unsupported settings as pending"; `shared/modules/logging/src/index.test.ts` "accepts only
 known streams".
 
 ### E2. `message`, `other` log lookups → replaced by durable outbox events and `/cases`
@@ -226,7 +226,7 @@ Rows: `EI-point.zip :: EI-point/bots/sanji/src/commands/message.ts :: message@11
 Interactive log queries are retired. Audit events are recorded durably (redacted) to `ops.outbox` by the
 Kafka gateway; moderation history is queried through `/cases`.
 
-Evidence: `packages/modules/logging/src/index.test.ts` "builds outbox-shaped events with redacted
+Evidence: `shared/modules/logging/src/index.test.ts` "builds outbox-shaped events with redacted
 detail"; `tests/phase6/database.test.mjs` "outbox delivery persists success and does not redeliver
 completed notifications".
 
@@ -240,7 +240,7 @@ Rows: `EI-point.zip :: EI-point/bots/shanks/src/commands/automode.ts :: automode
 AutoMod logging channel/warnings are moderation-module dashboard fields (`automod_log_channel`,
 `automod_warnings`); Discord runs AutoMod natively and the bot consumer/mirror command is retired.
 
-Evidence: `apps/api/src/control-routes.test.ts` "community configuration maps every supported field and
+Evidence: `website/api/src/control-routes.test.ts` "community configuration maps every supported field and
 preserves unsupported settings as pending".
 
 ### F2. `modrole` → replaced by the command-permission model
@@ -260,7 +260,7 @@ Rows: `EI-point.zip :: EI-point/bots/shanks/src/commands/purge.ts :: members@30`
 `/purge` keeps the bulk message-delete behavior (root and `messages` rows are verified). Removing members
 by role and the bots-only filter are retired; member removal is per-member through `/kick`.
 
-Evidence: `packages/modules/moderation/src/index.test.ts` "plans bulk within limits".
+Evidence: `shared/modules/moderation/src/index.test.ts` "plans bulk within limits".
 
 ## G. EI-point — Zoro security
 
@@ -273,8 +273,8 @@ Antinuke runs always-on in the Kafka gateway guard; posture is surfaced by `/sec
 module's thresholds/modes are dashboard security fields (`enabled`, `alert_channel`, thresholds,
 `punishment`, `trustMode`, ...). The enable/disable commands are retired.
 
-Evidence: `packages/modules/security/src/index.test.ts` "flags threshold joins inside the window", "bands
-map to the right actions"; `apps/api/src/control-routes.test.ts`.
+Evidence: `shared/modules/security/src/index.test.ts` "flags threshold joins inside the window", "bands
+map to the right actions"; `website/api/src/control-routes.test.ts`.
 
 ### G2. `scan` → replaced by the `/security status` posture readout
 
@@ -284,7 +284,7 @@ The deep progress-driven scan is retired; operators read current posture from `/
 (lockdown state, whitelist, incidents). Dangerous-role/webhook deep-dive facets are not carried and are
 covered by the dashboard security configuration fields.
 
-Evidence: `apps/bots/security/src/commands.test.ts`.
+Evidence: `kafka/security/src/commands.test.ts`.
 
 ### G3. `slm status|test` → replaced by dashboard classifier config
 
@@ -293,7 +293,7 @@ Rows: `EI-point.zip :: EI-point/bots/zoro/src/commands/slm.ts :: slm@12`, `statu
 SLM classifier controls are dashboard-managed fields (`automodSlm`, `slmThreshold`); no slash control
 exists.
 
-Evidence: `apps/api/src/control-routes.test.ts`.
+Evidence: `website/api/src/control-routes.test.ts`.
 
 ### G4. `threat config`, `threat` root → replaced by dashboard threshold fields
 
@@ -303,8 +303,8 @@ Thresholds, windows, punishment and trust mode are dashboard security fields
 (`banThreshold`, `channelThreshold`, `roleThreshold`, `windowSeconds`, `punishment`, `trustMode`).
 `/security trust` and `/security lockdown` remain for per-user/state operations (verified rows).
 
-Evidence: `packages/modules/security/src/index.test.ts` "bands map to the right actions";
-`apps/api/src/control-routes.test.ts`.
+Evidence: `shared/modules/security/src/index.test.ts` "bands map to the right actions";
+`website/api/src/control-routes.test.ts`.
 
 ### G5. `zoro preset|enable|disable` → replaced by dashboard security config
 
@@ -314,7 +314,7 @@ Rows: `EI-point.zip :: EI-point/bots/zoro/src/commands/zoro.ts :: zoro@59` (root
 Named presets are replaced by individual dashboard fields; module enablement is the dashboard `enabled`
 field. The root command's status view is served by `/security status` (verified rows).
 
-Evidence: `apps/api/src/control-routes.test.ts`.
+Evidence: `website/api/src/control-routes.test.ts`.
 
 ## H. EI-point — Shared runtime
 
@@ -327,7 +327,7 @@ shared runtime. The current runtime reads control state per dispatch with admiss
 work; no startup warmer exists.
 
 Evidence: `tests/runtime/dispatch.test.mjs` "paused or role-restricted command never reaches side
-effects"; `packages/flow/src/controls.test.ts` "community configuration maps every supported field and
+effects"; `shared/flow/src/controls.test.ts` "community configuration maps every supported field and
 preserves unsupported settings as pending".
 
 ### H2. Universal `help`, `serverinfo`, `userinfo` → retired from the shared surface
@@ -338,7 +338,7 @@ Rows: `EI-point.zip :: EI-point/packages/shared/src/universal/help.ts :: help@5`
 The shared surface is exactly `/botinfo`, `/ping`, `/about`. Discovery and server/member detail are
 Discord-native; the three commands are retired.
 
-Evidence: `packages/modules/bot-ui/src/index.test.ts` "common command list contains the three shared
+Evidence: `shared/modules/bot-ui/src/index.test.ts` "common command list contains the three shared
 commands".
 
 ## I. EI-point — Scripts
@@ -363,7 +363,7 @@ requires real nonempty artifacts and detects corruption or traversal".
 The approved surface is `/play`, `/pause`, `/resume`, `/skip`, `/stop`, `/queue`, `/shuffle`, `/loop`,
 `/volume`, `/disconnect` (plus `/ping`, `/botinfo`, `/about`). Startup removes `/search`, `/nowplaying`,
 `/seek`, `/autoplay`, `/claimmaster`, `/masters` from the published tree
-(`apps/bots/music-py/src/main.py`, `bot.tree.remove_command` loop).
+(`robin/gateway/src/main.py`, `bot.tree.remove_command` loop).
 
 ### J1. `nowplaying`, `seek`, `autoplay`, `claimmaster`, `masters`, `remove` → retired commands
 
@@ -375,8 +375,8 @@ edit and master-management commands, which never reach the published surface). Q
 playback remain fully functional; DJ/Master role gating still reads the `music.permissions` table
 (`check_dj_permission` in `main.py`) but assignment is an internal/ops operation.
 
-Evidence: `apps/bots/music-py/src/main.py` (sync removal loop); `apps/bots/music-py/tests/test_queue_state.py`
-"test_add_remove", "test_snapshot_round_trip"; `apps/bots/music-py/tests/test_music_service.py`
+Evidence: `robin/gateway/src/main.py` (sync removal loop); `robin/gateway/tests/test_queue_state.py`
+"test_add_remove", "test_snapshot_round_trip"; `robin/gateway/tests/test_music_service.py`
 "test_queue_advancement_modes".
 
 ### J2. Search selection view + timeout → retired with `/search`
@@ -386,7 +386,7 @@ Rows: `swish.zip :: swish/bot/cogs/music.py :: timeout@59`
 The interactive search picker and its expiry view are unreachable after the `/search` removal; the view
 code is retained but never published.
 
-Evidence: `apps/bots/music-py/tests/test_runtime_boundary.py`; `apps/bots/music-py/src/main.py`.
+Evidence: `robin/gateway/tests/test_runtime_boundary.py`; `robin/gateway/src/main.py`.
 
 ### J3. `on_error` (tree error handler) → replaced by admission gate + per-command guards
 
@@ -397,7 +397,7 @@ interaction through `bot.tree.interaction_check` (`global_interaction_check` in 
 handlers respond with explicit bounded messages; unhandled exceptions surface through the client's
 default error path.
 
-Evidence: `apps/bots/music-py/src/main.py`; `apps/bots/music-py/tests/test_runtime_boundary.py`.
+Evidence: `robin/gateway/src/main.py`; `robin/gateway/tests/test_runtime_boundary.py`.
 
 ### J4. `voice_state_update` recovery → replaced by durable queue snapshots + lazy restore
 
@@ -407,8 +407,8 @@ The event-driven recovery (keep queue on unexpected disconnect, notify, reconnec
 replaced by restart-safe SQL queue snapshots and lazy restore when a guild player is created. The
 interrupted-connection notification facet is not carried.
 
-Evidence: `apps/bots/music-py/tests/test_runtime_boundary.py`
-"test_sql_snapshot_roundtrip_retains_later_track"; `apps/bots/music-py/tests/test_queue_state.py`
+Evidence: `robin/gateway/tests/test_runtime_boundary.py`
+"test_sql_snapshot_roundtrip_retains_later_track"; `robin/gateway/tests/test_queue_state.py`
 "test_restore_clamps_bad_data".
 
 ---

@@ -20,7 +20,7 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: "node apps/api/demo/demo-server.mjs",
+      command: "node website/api/demo/demo-server.mjs",
       url: `http://127.0.0.1:${apiPort}/healthz`,
       env: { ...process.env, PORT: String(apiPort) },
       reuseExistingServer: !process.env.CI,

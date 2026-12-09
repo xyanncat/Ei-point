@@ -1,7 +1,7 @@
 # Kafka 3D character — asset report, animation configuration and verification
 
 Owner task 2026-10-19. Model: `D:\3d\star_rail_-_kafka.glb` (original preserved
-untouched). Working copy: `apps/dashboard/public/art/kafka3d/star_rail_-_kafka.glb`
+untouched). Working copy: `website/dashboard/public/art/kafka3d/star_rail_-_kafka.glb`
 (byte-identical, SHA-256 `880BE2BAF2AB28FA6EFA0A4779635A8297E01DD6F070D1057636F4D568B1A35F`).
 Preview: `/dev/kafka-character` (add `?debug=1` for skeleton + bone probes).
 Inspector used for every structural claim: `scripts/inspect-kafka-glb.mjs`.

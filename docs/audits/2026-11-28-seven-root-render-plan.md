@@ -19,14 +19,14 @@
 
 ## 2. What the repository actually has today
 
-- **Five Render blueprints exist:** API + worker (`infra/render/api.yaml`), Kafka, Himiko, SilverWolf, Cipher. Each is one Docker web service on `plan: free`, `region: singapore`, repo-root context, `/health/live` (API `/healthz`), `NODE_OPTIONS=--max-old-space-size=384`.
-- **No blueprint exists** for the website, Cyrene (`apps/bots/ai`) or Robin (`apps/bots/music-py`).
+- **Five Render blueprints exist:** API + worker (`website/render.yaml`), Kafka, Himiko, SilverWolf, Cipher. Each is one Docker web service on `plan: free`, `region: singapore`, repo-root context, `/health/live` (API `/healthz`), `NODE_OPTIONS=--max-old-space-size=384`.
+- **No blueprint exists** for the website, Cyrene (`cyrene/gateway`) or Robin (`robin/gateway`).
 - **Website:** currently documented for Vercel. The Next app has an `/api/:path*` rewrite to `API_INTERNAL_URL`, baked at build time. It is not a static export today: `/verify` is a request-time server component, `/account/orders/[orderId]` is dynamic without `generateStaticParams`, and `/system` uses redirects.
 - **Cyrene:** chat and `/search` already use a hosted OpenAI-compatible provider. **TTS defaults to the phone's local Piper/sherpa bridge**; Google and OpenAI-compatible adapters exist. The persona file (22,309 bytes) is excluded by `.dockerignore`.
 - **Robin:** Python/discord.py, yt-dlp + FFmpeg; measured **0.546–0.556 CPU core for two sessions**, 224.6 MB peak RSS, ≥1.2 CPU recommended. Currently on the phone. No Lavalink/Wavelink code exists.
 - **Database:** one shared Neon PostgreSQL database, 10 schemas / 52 tables. Baseline pools: API 10, worker 2, each TypeScript bot 5, Robin 1 — up to 38 connections. Idle polls are 900 s.
 - **Secrets:** the API/worker service holds all six bot tokens for channel-permission checks and dashboard embed delivery.
-- **Media:** `apps/dashboard/public/media` is 118.37 MiB (94.7 MB 1080p film, 25.8 MB 540p, 3.0 MB soundtrack); it stays in the git clone even if `.dockerignore` excludes it.
+- **Media:** `website/dashboard/public/media` is 118.37 MiB (94.7 MB 1080p film, 25.8 MB 540p, 3.0 MB soundtrack); it stays in the git clone even if `.dockerignore` excludes it.
 - **Tests/docs are partly stale:** `tests/runtime/lightweight.test.mjs` hard-codes five blueprints, 900 s polls and the phone env files; `scripts/verify-project.mjs` still makes the deleted Pocket TTS service a mandatory gate.
 
 ## 3. Target topology (all free)
@@ -77,21 +77,21 @@ flowchart TD
 
 | Root | Source | Host | Service | Dockerfile / publish | Health | Notes |
 |---|---|---|---|---|---|---|
-| **Website** | `apps/dashboard` + `apps/api` + `apps/workers` | Render account 1 | Static site + free web service | static publish `apps/dashboard/out`; API `apps/api/Dockerfile` | static built-in / `/healthz` | Static site has no 0.1 CPU/512 MB instance. API + worker share one 512 MB service; measure. |
-| **Cipher** | `apps/bots/commerce` | Render account 2 | `ei-point-commerce` | `apps/bots/commerce/Dockerfile` | `/health/live` | Existing blueprint. |
-| **Cyrene** | `apps/bots/ai` | Render account 3 | `ei-point-cyrene` | `apps/bots/ai/Dockerfile` | `/health/live` | New blueprint; Edge/free TTS; persona; audio-only `/speak`; live `/tts` off. |
-| **Himiko** | `apps/bots/himiko` | Render account 4 | `ei-point-himiko` | `apps/bots/himiko/Dockerfile` | `/health/live` | Existing blueprint. |
-| **Kafka** | `apps/bots/kafka` | Render account 5 | `ei-point-kafka` | `apps/bots/kafka/Dockerfile` | `/health/live` | Existing blueprint; only Kafka gateway. |
-| **Robin** | `apps/bots/music-py` | **Phone (free)** or not deployed | full Robin | current phone/proot setup | local `/health/live` | Free Render cannot run it. The phone is the only proven free host; drop music is the alternative. |
-| **SilverWolf** | `apps/bots/community` | Render account 6 | `ei-point-community` | `apps/bots/community/Dockerfile` | `/health/live` | Existing blueprint. |
+| **Website** | `website/dashboard` + `website/api` + `website/workers` | Render account 1 | Static site + free web service | static publish `website/dashboard/out`; API `website/api/Dockerfile` | static built-in / `/healthz` | Static site has no 0.1 CPU/512 MB instance. API + worker share one 512 MB service; measure. |
+| **Cipher** | `cipher/gateway` | Render account 2 | `ei-point-commerce` | `cipher/gateway/Dockerfile` | `/health/live` | Existing blueprint. |
+| **Cyrene** | `cyrene/gateway` | Render account 3 | `ei-point-cyrene` | `cyrene/gateway/Dockerfile` | `/health/live` | New blueprint; Edge/free TTS; persona; audio-only `/speak`; live `/tts` off. |
+| **Himiko** | `himiko/gateway` | Render account 4 | `ei-point-himiko` | `himiko/gateway/Dockerfile` | `/health/live` | Existing blueprint. |
+| **Kafka** | `kafka/gateway` | Render account 5 | `ei-point-kafka` | `kafka/gateway/Dockerfile` | `/health/live` | Existing blueprint; only Kafka gateway. |
+| **Robin** | `robin/gateway` | **Phone (free)** or not deployed | full Robin | current phone/proot setup | local `/health/live` | Free Render cannot run it. The phone is the only proven free host; drop music is the alternative. |
+| **SilverWolf** | `silver-wolf/gateway` | Render account 6 | `ei-point-community` | `silver-wolf/gateway/Dockerfile` | `/health/live` | Existing blueprint. |
 
-`apps/bots/security` and `apps/bots/moderation` are not roots and must not be deployed. Keep them as build-time libraries for Kafka until the 61 legacy-behavior-map references are remapped (§5.3).
+`kafka/security` and `kafka/moderation` are not roots and must not be deployed. Keep them as build-time libraries for Kafka until the 61 legacy-behavior-map references are remapped (§5.3).
 
 ## 5. Cross-cutting changes
 
 ### 5.1 Per-root build and image size
 
-1. Add `apps/dashboard/public/media` to `.dockerignore` (the static site build does not use Docker). This removes 118 MB from Docker contexts but **not** from the git clone each Render build performs; moving media to R2 (§5.7) removes the clone cost.
+1. Add `website/dashboard/public/media` to `.dockerignore` (the static site build does not use Docker). This removes 118 MB from Docker contexts but **not** from the git clone each Render build performs; moving media to R2 (§5.7) removes the clone cost.
 2. Replace manual dependency build lists with `pnpm --filter "@ei-point/<app>..." build` (the `...` is required).
 3. Use filtered installs where practical, then `pnpm --filter "@ei-point/<app>" deploy --prod /release`.
 4. Add root scripts (`build:cipher`, `build:cyrene`, …) so CI and Docker share commands.
@@ -111,12 +111,12 @@ flowchart TD
 
 | Remove | Where | Free-tier behavior |
 |---|---|---|
-| **Phone-hosted Piper TTS** | `infra/phone/`, phone docs, local TTS default | Edge TTS (or another free API). |
-| **720p MP4 `/speak`** | `apps/bots/ai/src/voice-video.ts` | Audio-file attachment (MP3/OGG). Keep the renderer behind `CYRENE_SPEAK_VIDEO=1` (off). |
-| **Live voice-channel `/tts`** | `apps/bots/ai/src/index.ts` | Disabled with an honest message; `CYRENE_LIVE_VOICE=0`. 0.1 CPU cannot do real-time Opus. |
-| **Legacy security/moderation gateways** | `apps/bots/security`, `apps/bots/moderation` | Do not deploy; keep the packages as Kafka build-time libraries. Deleting them now breaks 61 feature-coverage rows. |
+| **Phone-hosted Piper TTS** | `cyrene/phone.env.example`, `robin/phone.env.example`, phone docs, local TTS default | Edge TTS (or another free API). |
+| **720p MP4 `/speak`** | `cyrene/gateway/src/voice-video.ts` | Audio-file attachment (MP3/OGG). Keep the renderer behind `CYRENE_SPEAK_VIDEO=1` (off). |
+| **Live voice-channel `/tts`** | `cyrene/gateway/src/index.ts` | Disabled with an honest message; `CYRENE_LIVE_VOICE=0`. 0.1 CPU cannot do real-time Opus. |
+| **Legacy security/moderation gateways** | `kafka/security`, `kafka/moderation` | Do not deploy; keep the packages as Kafka build-time libraries. Deleting them now breaks 61 feature-coverage rows. |
 | **Robin Lavalink rewrite** | — | **Not needed if Robin stays on the phone** (current full player is proven). Only if the owner later funds a Lavalink host. |
-| **Robin dead `/search`** | `apps/bots/music-py/src/main.py` | Delete the handler; `/play` stays link-only. Optional cleanup. |
+| **Robin dead `/search`** | `robin/gateway/src/main.py` | Delete the handler; `/play` stays link-only. Optional cleanup. |
 | **Pocket TTS gate / VPS scripts** | `scripts/verify-project.mjs`, `scripts/lib/operations.mjs` | Remove the `python-pocket` mandatory gate and the `tts` release service. |
 | **Dead Cyrene paths** | `playTtsAudio`, `ttsStatus` | Delete if unused. |
 
@@ -124,8 +124,8 @@ flowchart TD
 
 ### 5.4 Render services and process supervision
 
-- **Website static site:** Render static site from the repo root; build `corepack pnpm install --frozen-lockfile && pnpm --filter "@ei-point/dashboard..." build`; publish `apps/dashboard/out`. Build-time env: `NEXT_PUBLIC_API_BASE=https://<api-service>.onrender.com`, `NEXT_PUBLIC_SITE_ORIGIN`, `NEXT_PUBLIC_MEDIA_BASE_URL` (if R2).
-- **API + worker web service:** `apps/api/Dockerfile`, `dockerCommand: sh /app/start-api.sh`, `plan: free`, `region: singapore`, `/healthz`. Remove `MIGRATION_DATABASE_URL` (CI-only) and `EI_POINT_OWNER_ID` (not read by the API); add `DASHBOARD_MASTER_IDS`, `TRUSTED_PROXY_CIDRS`, and the CORS origin.
+- **Website static site:** Render static site from the repo root; build `corepack pnpm install --frozen-lockfile && pnpm --filter "@ei-point/dashboard..." build`; publish `website/dashboard/out`. Build-time env: `NEXT_PUBLIC_API_BASE=https://<api-service>.onrender.com`, `NEXT_PUBLIC_SITE_ORIGIN`, `NEXT_PUBLIC_MEDIA_BASE_URL` (if R2).
+- **API + worker web service:** `website/api/Dockerfile`, `dockerCommand: sh /app/start-api.sh`, `plan: free`, `region: singapore`, `/healthz`. Remove `MIGRATION_DATABASE_URL` (CI-only) and `EI_POINT_OWNER_ID` (not read by the API); add `DASHBOARD_MASTER_IDS`, `TRUSTED_PROXY_CIDRS`, and the CORS origin.
 - **API + worker memory:** two Node processes in one 512 MB container. Phase 0 measures both; default per-process heaps API ~192 MB / worker ~128 MB; if measured total exceeds 512 MB, merge the worker into the API process. Do not claim it fits without measurement.
 - **Keepalive:** Render free sleeps after 15 minutes without **inbound** traffic. Add a free uptime monitor or a GitHub Actions cron hitting `/healthz` (API) and `/health/live` (bots) every 10 minutes; probes are process-only so they do not wake Neon. This also fixes the ~1 minute cold start versus the dashboard's 20 s/5 s timeouts.
 - **Worker supervision:** `start-api.sh` backgrounds the worker and waits only on the API; add a restart loop and log worker exits.
@@ -139,8 +139,8 @@ flowchart TD
 1. **Align idle wakes:** 900 s for Kafka (moderation expiry is time-sensitive) and 3600 s for the other bots, API and worker, scheduled to the same quarter-hour boundary. Kafka's 15-minute wakes keep Neon awake ~20 min/hour → ~60 CU-hours; hourly roots add no new wake. Target ≤80 CU-hours, measure weekly.
 2. **Kafka due-case cadence:** after a full expiry batch (10), schedule 300 s; after an empty batch, 900 s. Add a backlog test.
 3. **Pools to 18:** API 5, five TypeScript bots ×2, worker 2, Robin 1 = 18 (not 20). Measure waits.
-4. **Session advisory locks:** convert `packages/modules/moderation/src/index.ts` SQL, `apps/bots/kafka/src/index.ts` pool.query, `apps/bots/moderation/src/commands.ts` pool.query, and `apps/bots/security/src/lockdown.ts`/`snapshot.ts` to `pg_advisory_xact_lock` inside transactions or row leases. Update the lock tests. The migration lock can stay session-scoped because migrations use the direct URL.
-5. **Retention:** in `apps/workers` or a scheduled job. `ai.messages` 90 days/cap; `ai.usage_ledger` 180 days; `ops.jobs` done/dead 30 days; `ops.outbox` **published** rows 30 days (never delete unconsumed rows; dead-letter after alert); `security.incidents`/`access.control_audit` per audit policy; expired `access.sessions` and `ai.budget_reservations`.
+4. **Session advisory locks:** convert `shared/modules/moderation/src/index.ts` SQL, `kafka/gateway/src/index.ts` pool.query, `kafka/moderation/src/commands.ts` pool.query, and `kafka/security/src/lockdown.ts`/`snapshot.ts` to `pg_advisory_xact_lock` inside transactions or row leases. Update the lock tests. The migration lock can stay session-scoped because migrations use the direct URL.
+5. **Retention:** in `website/workers` or a scheduled job. `ai.messages` 90 days/cap; `ai.usage_ledger` 180 days; `ops.jobs` done/dead 30 days; `ops.outbox` **published** rows 30 days (never delete unconsumed rows; dead-letter after alert); `security.incidents`/`access.control_audit` per audit policy; expired `access.sessions` and `ai.budget_reservations`.
 6. **Index:** add `ai.usage_ledger` (guild/user/provider/day) index.
 7. **Backups:** keep nightly `pg_dump` → restic → Drive; record size/CU-hours/egress. If free cannot hold, the fallback is a paid Neon plan or another managed Postgres (not Render free Postgres; it expires after 30 days) — this would violate the $0 rule, so measure before crossing it.
 8. **Least privilege (follow-up):** fix `bootstrap-role.mjs`/`roles.sql` for the live `neondb` name before per-root credentials.
@@ -159,7 +159,7 @@ Robin on the phone still queries Neon every 15 s while a voice session is active
 
 This is the largest code change in the plan. The website today is a Node Next app with a same-origin `/api` rewrite. A static site has no server, so:
 
-1. **Static export:** `next.config.mjs` → `output: 'export'`; remove the `/api` rewrite and `/system` redirects; set `images.unoptimized` (no `next/image` is used). Publish `apps/dashboard/out`.
+1. **Static export:** `next.config.mjs` → `output: 'export'`; remove the `/api` rewrite and `/system` redirects; set `images.unoptimized` (no `next/image` is used). Publish `website/dashboard/out`.
 2. **Blockers to fix:** `/verify` (request-time `headers()`/server fetch) becomes a client page using the public `/api/payments/status/:id` and `/api/orders/verify` endpoints; no `INTERNAL_SERVICE_TOKEN` on the website. `/account/orders/[orderId]` becomes `/account/orders?orderId=…`. Host-level redirects replace `/system` and the `/account`/`/help` redirects (verify Render static-site redirect support).
 3. **Absolute API:** `lib/api.ts` uses `NEXT_PUBLIC_API_BASE` with `credentials: 'include'`; login links become absolute `…/api/auth/login`; the OAuth callback redirects to the static site origin.
 4. **CORS and cookies:** add `@fastify/cors` to the API with `origin: DASHBOARD_ORIGIN`, `credentials: true`, allowed headers including `x-csrf-token`; set the session cookie `SameSite=None; Secure` in production. Test login, CSRF, checkout and `/verify` cross-origin.
@@ -188,12 +188,12 @@ Add missing keys to `.env.example` (`GUILD_ALLOWLIST`, `COMMUNITY_GUILD_ALLOWLIS
 | Phase | Work | Files | Exit gate |
 |---|---|---|---|
 | **0 — Baseline and measurement** | Record revisions, services/health, Neon CU-hours/size/rows, API+worker RSS/CPU on the real free instance, per-bot RSS, media clone cost, build minutes. No code. | audit note | Measured baseline; the API/worker memory decision is evidence-based. |
-| **1 — Build hygiene** | Slim Docker context; filtered install/build; root scripts; CI image matrix; path-filtered deploys; remove the dead Pocket gate. | `.dockerignore`, `apps/*/Dockerfile`, `package.json`, `scripts/verify-project.mjs`, `tests/operations/verify-project.test.mjs`, `.github/workflows/verify.yml` | Every root builds from a clean clone; suite green after gate updates. |
-| **2 — Local AI removal + Cyrene** | Edge TTS adapter; fail-closed default; phone TTS removed; persona delivery; `git rm --cached` the reference MP3; audio-only `/speak`; live `/tts` off; dead paths. Update Cyrene tests and `lightweight.test.mjs` phone assertions. | `apps/bots/ai/src/tts.ts`, `index.ts`, `voice-video.ts`, `Dockerfile`, `.env.example`, `infra/phone/*`, `scripts/lib/operations.mjs`, `tests/runtime/lightweight.test.mjs`, `apps/bots/ai/src/*.test.ts`, `.gitignore` | Cyrene starts with the persona, synthesizes via Edge TTS, `/speak` returns audio, no loopback request. |
-| **3 — Website static export + API CORS** | `output: 'export'`; fix `/verify`, order route, redirects; absolute API base; CORS/cookie/OAuth changes; remove Vercel; R2 media URLs. Tests in this phase. | `apps/dashboard/next.config.mjs`, `app/verify/page.tsx`, `app/account/orders/*`, `lib/api.ts`, `components/login-screen.tsx`, `components/checkout.tsx`, `apps/api/src/app.ts`, `package.json`, tests | Static `out/` builds; login, checkout, verify and account calls work cross-origin from the static site; no Vercel. |
-| **4 — Render roots** | Website static site + API/worker service; Cyrene blueprint; update existing bot blueprints; heap split/supervision; keepalive; env cleanup; render-user setup. Docs/tests in this phase. | `infra/render/*.yaml`, `start-api.sh`, `docs/operations/render-vercel.md` (rename/rewrite), `docs/operations.md`, `docs/bot-identities.md`, `tests/runtime/lightweight.test.mjs` | Seven accounts have their intended services; API/worker measured total ≤512 MB or the merged fallback is recorded; website reaches API; no paid service. |
-| **5 — Neon hardening** | Aligned wakes; Kafka due-case cadence; pools 18; xact locks; retention; usage index; blueprint poll values; docs/neon.md. Tests in this phase. | bot entrypoints, `apps/bots/kafka/src/index.ts`, `packages/modules/moderation/src/index.ts`, `apps/bots/security/src/lockdown.ts`/`snapshot.ts`, `apps/api/src/app.ts`, `apps/workers/src/index.ts`, `infra/postgres/migrations/*`, `infra/render/*.yaml`, `docs/operations/neon.md`, lock tests | A representative week is ≤80–100 CU-hours (or the paid fallback is explicitly approved); no lock/pool errors; moderation backlog drains. |
-| **6 — Media externalization** | R2 bucket; upload film/soundtrack/posters; `NEXT_PUBLIC_MEDIA_BASE_URL`; fix hardcoded `/media`; remove media from git; bandwidth check. | `apps/dashboard/components/media.ts`, `world.css`, `layout.tsx`, `brand-mark.tsx`, `public-nav.tsx`, `.env.example`, `.dockerignore` | Website loads media from R2; no `/media` 404s; no large binaries in the repo. |
+| **1 — Build hygiene** | Slim Docker context; filtered install/build; root scripts; CI image matrix; path-filtered deploys; remove the dead Pocket gate. | `.dockerignore`, `<root>/*/Dockerfile`, `package.json`, `scripts/verify-project.mjs`, `tests/operations/verify-project.test.mjs`, `.github/workflows/verify.yml` | Every root builds from a clean clone; suite green after gate updates. |
+| **2 — Local AI removal + Cyrene** | Edge TTS adapter; fail-closed default; phone TTS removed; persona delivery; `git rm --cached` the reference MP3; audio-only `/speak`; live `/tts` off; dead paths. Update Cyrene tests and `lightweight.test.mjs` phone assertions. | `cyrene/gateway/src/tts.ts`, `index.ts`, `voice-video.ts`, `Dockerfile`, `.env.example`, `cyrene/phone.env.example`, `scripts/lib/operations.mjs`, `tests/runtime/lightweight.test.mjs`, `cyrene/gateway/src/*.test.ts`, `.gitignore` | Cyrene starts with the persona, synthesizes via Edge TTS, `/speak` returns audio, no loopback request. |
+| **3 — Website static export + API CORS** | `output: 'export'`; fix `/verify`, order route, redirects; absolute API base; CORS/cookie/OAuth changes; remove Vercel; R2 media URLs. Tests in this phase. | `website/dashboard/next.config.mjs`, `app/verify/page.tsx`, `app/account/orders/*`, `lib/api.ts`, `components/login-screen.tsx`, `components/checkout.tsx`, `website/api/src/app.ts`, `package.json`, tests | Static `out/` builds; login, checkout, verify and account calls work cross-origin from the static site; no Vercel. |
+| **4 — Render roots** | Website static site + API/worker service; Cyrene blueprint; update existing bot blueprints; heap split/supervision; keepalive; env cleanup; render-user setup. Docs/tests in this phase. | `<root>/render.yaml`, `start-api.sh`, `docs/operations/render-vercel.md` (rename/rewrite), `docs/operations.md`, `docs/bot-identities.md`, `tests/runtime/lightweight.test.mjs` | Seven accounts have their intended services; API/worker measured total ≤512 MB or the merged fallback is recorded; website reaches API; no paid service. |
+| **5 — Neon hardening** | Aligned wakes; Kafka due-case cadence; pools 18; xact locks; retention; usage index; blueprint poll values; docs/neon.md. Tests in this phase. | bot entrypoints, `kafka/gateway/src/index.ts`, `shared/modules/moderation/src/index.ts`, `kafka/security/src/lockdown.ts`/`snapshot.ts`, `website/api/src/app.ts`, `website/workers/src/index.ts`, `infra/postgres/migrations/*`, `infra/render/*.yaml`, `docs/operations/neon.md`, lock tests | A representative week is ≤80–100 CU-hours (or the paid fallback is explicitly approved); no lock/pool errors; moderation backlog drains. |
+| **6 — Media externalization** | R2 bucket; upload film/soundtrack/posters; `NEXT_PUBLIC_MEDIA_BASE_URL`; fix hardcoded `/media`; remove media from git; bandwidth check. | `website/dashboard/components/media.ts`, `world.css`, `layout.tsx`, `brand-mark.tsx`, `public-nav.tsx`, `.env.example`, `.dockerignore` | Website loads media from R2; no `/media` 404s; no large binaries in the repo. |
 | **7 — Final verification and cutover** | Full suite, feature coverage, per-root builds, deploy order, health/soak, audit record. | tests/docs/audit | All gates pass; audit records revision, service names, health, digests. |
 
 Deploy order: API/worker → static site → Cyrene → Cipher/Himiko/Kafka/SilverWolf → Robin (phone, unchanged). Do not deploy a root until its phase's tests and docs are green.
@@ -201,10 +201,10 @@ Deploy order: API/worker → static site → Cyrene → Cipher/Himiko/Kafka/Silv
 ## 7. Tests and docs to update (by phase)
 
 - **Phase 1:** `scripts/verify-project.mjs`, `tests/operations/verify-project.test.mjs` — remove the `python-pocket` gate, update the pinned mandatory list.
-- **Phase 2:** `tests/runtime/lightweight.test.mjs` — remove phone/local-TTS assertions; `apps/bots/ai/src/tts.test.ts` and provider tests — Edge TTS and fail-closed default; live-`/tts` test — disabled.
-- **Phase 3:** dashboard build/static-export tests; API CORS/cookie tests; login/checkout/verify cross-origin; `apps/api/src/app.ts` OAuth default route (`/account/servers`).
+- **Phase 2:** `tests/runtime/lightweight.test.mjs` — remove phone/local-TTS assertions; `cyrene/gateway/src/tts.test.ts` and provider tests — Edge TTS and fail-closed default; live-`/tts` test — disabled.
+- **Phase 3:** dashboard build/static-export tests; API CORS/cookie tests; login/checkout/verify cross-origin; `website/api/src/app.ts` OAuth default route (`/account/servers`).
 - **Phase 4:** `tests/runtime/lightweight.test.mjs` — seven-service layout, heap split, keepalive; `tests/operations/verify-project.test.mjs` — CI build lines.
-- **Phase 5:** `apps/bots/moderation/src/commands.test.ts` — lock SQL; `tests/runtime/lightweight.test.mjs` — poll defaults; Kafka backlog test.
+- **Phase 5:** `kafka/moderation/src/commands.test.ts` — lock SQL; `tests/runtime/lightweight.test.mjs` — poll defaults; Kafka backlog test.
 - **Docs in the phase that changes them:** `README.md`, `docs/phase-gates.md`, `docs/operations.md`, `docs/operations/render-vercel.md` (rewrite for Render static site; remove Vercel), `docs/operations/neon.md`, `docs/operations/phone-hosting.md` (keep as Robin's host/archive Cyrene TTS), `docs/bot-identities.md`, `docs/bot-command-catalog.md`, `docs/security.md`, `docs/legacy-functions-rollout.md`, `docs/feature-matrix.md`.
 - **Every phase:** `pnpm test`, `pnpm typecheck`, `node scripts/check-feature-coverage.mjs` (179 rows), per-root Docker builds, and a clean `next build` static export.
 
@@ -266,11 +266,11 @@ No paid service is part of this plan. Free-tier limits are accepted risks, not g
 ## Appendix B — Evidence index
 
 - Render limits, plans, current blueprints: `docs/operations.md`, `docs/operations/render-vercel.md`, `infra/render/*.yaml`, Render free/plans/team docs (fetched 2026-11-28).
-- Cyrene TTS/persona: `apps/bots/ai/src/tts.ts`, `index.ts`, `voice-video.ts`, `Dockerfile`, `.dockerignore`.
-- Robin benchmark/phone: `docs/audits/2026-11-09-robin-pool-capacity-benchmark.md`, `docs/operations/phone-hosting.md`, `bench/robin_capacity/results/summary.json`.
-- Database: `docs/operations/neon.md`, `infra/postgres/migrations/*`, `apps/api/src/app.ts`, `apps/workers/src/index.ts`, `packages/modules/moderation/src/index.ts`.
-- Website/API coupling: `apps/dashboard/next.config.mjs`, `apps/dashboard/Dockerfile`, `apps/dashboard/lib/api.ts`, `apps/dashboard/app/verify/page.tsx`, `apps/api/src/app.ts`.
-- Media: `apps/dashboard/components/media.ts`, `apps/dashboard/public/media`, `.dockerignore`.
+- Cyrene TTS/persona: `cyrene/gateway/src/tts.ts`, `index.ts`, `voice-video.ts`, `Dockerfile`, `.dockerignore`.
+- Robin benchmark/phone: `docs/audits/2026-11-09-robin-pool-capacity-benchmark.md`, `docs/operations/phone-hosting.md`, `robin/bench/results/summary.json`.
+- Database: `docs/operations/neon.md`, `infra/postgres/migrations/*`, `website/api/src/app.ts`, `website/workers/src/index.ts`, `shared/modules/moderation/src/index.ts`.
+- Website/API coupling: `website/dashboard/next.config.mjs`, `website/dashboard/Dockerfile`, `website/dashboard/lib/api.ts`, `website/dashboard/app/verify/page.tsx`, `website/api/src/app.ts`.
+- Media: `website/dashboard/components/media.ts`, `website/dashboard/public/media`, `.dockerignore`.
 - Tests/coverage: `tests/runtime/lightweight.test.mjs`, `scripts/verify-project.mjs`, `tests/operations/verify-project.test.mjs`, `docs/audits/legacy-behavior-map.json`.
 - Prior proposals: `project assets/cred/redesign infrastructure.md`; the v2 Lavalink plan in this file's git history.
 

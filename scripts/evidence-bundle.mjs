@@ -38,17 +38,11 @@ function run(command, args, { shell = false } = {}) {
 const sha256 = (text) => createHash("sha256").update(String(text), "utf8").digest("hex");
 const normalize = (text) => text.replace(/\r\n/gu, "\n");
 
-// Git quotes a path in porcelain output when it contains spaces or other
-// special characters. The recorded path must be the real path, not the quoted
-// form, or every consumer sees a path that does not exist.
-const unquotePath = (value) => {
-  if (value.length < 2 || !value.startsWith('"') || !value.endsWith('"')) return value;
-  const escapes = { n: "\n", t: "\t", r: "\r", b: "\b", f: "\f", '"': '"', "\\": "\\" };
-  return value
-    .slice(1, -1)
-    .replace(/\\(.)/gu, (_match, character) => escapes[character] ?? character);
-};
-
+// Git's `-z` porcelain output is NUL-separated and never quotes a path, so a
+// rename arrives as two fields — the new path in the status entry, then the
+// original path — instead of the quoted "old -> new" composite. The composite
+// names neither file on disk, which is why the dirty state must be parsed
+// from the NUL fields.
 async function main() {
   const args = process.argv.slice(2);
   const out = resolve(root, valueFor(args, "--out") ?? "docs/audits/releases");
@@ -59,17 +53,28 @@ async function main() {
   const branch = (await run("git", ["rev-parse", "--abbrev-ref", "HEAD"], { shell: false })).stdout.trim();
   // No whole-string trim here: porcelain's first line may legitimately start with
   // a space (" M path"), and trimming it would shift the XY columns.
-  const porcelain = normalize((await run("git", ["status", "--porcelain"], { shell: false })).stdout);
+  const porcelain = normalize((await run("git", ["status", "--porcelain", "-z"], { shell: false })).stdout);
 
   // Classify each dirty entry from observed state — never hardcode a narrative.
   // Untracked files are labelled as such; a modified path whose only difference
   // is line endings (git diff --ignore-cr-at-eol is empty) is derived, not assumed.
   // A deleted path is labelled as deleted: it no longer exists on disk, so it
-  // must not be counted as modified or read as a surviving file.
+  // must not be counted as modified or read as a surviving file. A rename
+  // records both sides: the original is gone from disk and the new path exists.
   const dirty = [];
-  for (const line of porcelain.split("\n").filter((entry) => entry.trim() !== "")) {
-    const status = line.slice(0, 2).trim();
-    const path = unquotePath(line.slice(3).trim());
+  const fields = porcelain.split("\0");
+  for (let index = 0; index < fields.length; index += 1) {
+    const field = fields[index];
+    if (field === "") continue;
+    const status = field.slice(0, 2).trim();
+    const path = field.slice(3);
+    if (status.includes("R") || status.includes("C")) {
+      const original = fields[index + 1];
+      index += 1;
+      dirty.push({ status, path: original, kind: "deleted" });
+      dirty.push({ status, path, kind: status.includes("M") ? "content-modified" : "renamed" });
+      continue;
+    }
     if (status === "??") {
       dirty.push({ status, path, kind: "untracked" });
       continue;

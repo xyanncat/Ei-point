@@ -15,7 +15,7 @@ behind forms or tables, and status colors never reuse the purple register.
 
 ## 2. Tokens — single source of truth
 
-**Canonical file:** `apps/dashboard/tokens.css` (`--k-*` custom properties on
+**Canonical file:** `website/dashboard/tokens.css` (`--k-*` custom properties on
 `:root`, loaded first through `app/globals.css`).
 
 | Role | Token | Value |

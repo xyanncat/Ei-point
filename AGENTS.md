@@ -7,6 +7,9 @@
 - Keep the VPS checkout `/opt/ei-point` pulled to the pushed revision. Rebuild/redeploy only
   the affected services; never restart model services or active voice/music sessions for a
   source-only sync.
+- **No Proxmox.** Never propose, add or migrate to Proxmox VE, or any other hypervisor or
+  management layer, on this project's infrastructure. Deploys go straight to the plain
+  KVM/QEMU VPS.
 - Never commit secrets, tokens, `.env` files, private keys, model weights or private reference
   audio. Owner prompts and audit reports are safe to commit after a secret scan.
 - Record what is deployed (revision, image IDs, health) in the relevant audit report.

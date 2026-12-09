@@ -6,9 +6,9 @@ import { join } from "node:path";
 import { createServer } from "node:net";
 import pg from "pg";
 import EmbeddedPostgres from "../helpers/embedded-postgres.mjs";
-import { processConversation, answerCyreneSearch } from "../../apps/bots/ai/dist/commands.js";
-import { acquireVoiceLease } from "../../apps/bots/ai/dist/voice-lease.js";
-import { reserveUnitBudget, settleUnitUsage, TTS_UNITS_GLOBAL, TTS_UNITS_PER_USER } from "../../apps/bots/ai/dist/budget.js";
+import { processConversation, answerCyreneSearch } from "../../cyrene/gateway/dist/commands.js";
+import { acquireVoiceLease } from "../../cyrene/gateway/dist/voice-lease.js";
+import { reserveUnitBudget, settleUnitUsage, TTS_UNITS_GLOBAL, TTS_UNITS_PER_USER } from "../../cyrene/gateway/dist/budget.js";
 let server, pool;
 const guild = "100000000000000001",
   identity = "custom-crew";

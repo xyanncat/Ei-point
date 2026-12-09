@@ -1,6 +1,6 @@
 -- 008_bot_identities.sql — Kafka/Cyrene/Robin/Cipher/SilverWolf/Himiko registry (§2).
 -- Identity ≠ modules. config.bots holds one row per identity; code reads BOT_KEY env.
--- Modules per identity (see packages/contracts BOT_MODULES):
+-- Modules per identity (see shared/contracts BOT_MODULES):
 --   kafka      = security, moderation, logging   (full security & moderation)
 --   cyrene     = ai, search, tts                 (AI chat + voice TTS playback)
 --   robin      = music                           (music and playback)
@@ -10,7 +10,7 @@
 --
 -- Transitional: both bot-security and bot-moderation processes currently run with
 -- BOT_KEY=kafka sharing the Kafka token until the single-process Kafka merge lands.
--- The embed worker (Himiko) currently runs via apps/workers + dashboard API;
+-- The embed worker (Himiko) currently runs via website/workers + dashboard API;
 -- a dedicated Himiko gateway process is a P1 build task. No destructive backfill
 -- here: seed rows are inserted only when missing, legacy keys are left untouched.
 

@@ -6,8 +6,8 @@ import {join} from 'node:path';
 import {createServer} from 'node:net';
 import pg from 'pg';
 import EmbeddedPostgres from '../helpers/embedded-postgres.mjs';
-import Fastify from '../../apps/api/node_modules/fastify/fastify.js';
-import {registerCommerceRoutes,maintainCommerce} from '../../apps/api/dist/commerce-routes.js';
+import Fastify from '../../website/api/node_modules/fastify/fastify.js';
+import {registerCommerceRoutes,maintainCommerce} from '../../website/api/dist/commerce-routes.js';
 let server,pool,app;
 const guild='100000000000000001',buyer='200000000000000001',referrer='300000000000000001';
 let sessionUser=buyer;
@@ -91,7 +91,7 @@ test('rejection is terminal and does not activate another membership',async()=>{
 });
 
 test('Discord commerce scopes buyer and guild and shares transactional membership/referral fulfillment',async()=>{
- const {respondToCommerceCommand}=await import('../../apps/bots/commerce/dist/commands.js');
+ const {respondToCommerceCommand}=await import('../../cipher/gateway/dist/commands.js');
  const o=await create('discord-settlement-key','ABC234');
  const row=(await pool.query('SELECT * FROM commerce.orders WHERE public_id=$1',[o.orderId])).rows[0];
  async function command(name,subcommand,userId,guildId,canManage=false,options={}){let reply='';await respondToCommerceCommand({name,subcommand,userId,guildId,canManage,isOwner:false,userScopes:[],key:`interaction-${name}-${subcommand}-${guildId}-${userId}`,options:{order_id:row.order_id,...options},reply:async(s)=>{reply=s;}},pool);return reply;}
@@ -112,7 +112,7 @@ test('Discord commerce scopes buyer and guild and shares transactional membershi
 });
 
 test('Discord-created membership captures immutable service and duration snapshot',async()=>{
- const {respondToCommerceCommand}=await import('../../apps/bots/commerce/dist/commands.js');let reply='';
+ const {respondToCommerceCommand}=await import('../../cipher/gateway/dist/commands.js');let reply='';
  await respondToCommerceCommand({name:'orders',subcommand:'create',userId:buyer,guildId:guild,isOwner:false,canManage:false,userScopes:[],key:'discord-create-membership',options:{sku:'account-management-membership'},paymentOrigin:origin,payeeVpa:'merchant@bank',payeeName:'Studio',usdtAddress:'',reply:async(s)=>{reply=s;}},pool);
  assert.match(reply,/Successfully/);
  const row=(await pool.query("SELECT * FROM commerce.orders WHERE idempotency_key='ord-discord-create-membership'")).rows[0];assert.equal(row.membership_days,30);assert.ok(row.service_name);assert.match(row.public_id,/^RP-[A-Z0-9]{6}$/);assert.match(reply,new RegExp(`verify\\?id=${row.public_id}`));
@@ -134,7 +134,7 @@ test('web checkout ownership: sessions own orders, strangers cannot claim, Disco
  assert.equal((await app.inject({method:'POST',url:'/api/payments/claim',headers:{origin},payload:{orderId:order.public_id,token:'e'.repeat(43),utr:'777777777777',idempotencyKey:'phase4-stolen-key'}})).statusCode,403);
  sessionUser=buyer;
  assert.equal((await app.inject({method:'POST',url:'/api/payments/claim',headers:{origin},payload:{orderId:order.public_id,token:'e'.repeat(43),utr:'777777777777',idempotencyKey:'phase4-owner-key'}})).statusCode,200);
- const {respondToCommerceCommand}=await import('../../apps/bots/commerce/dist/commands.js');
+ const {respondToCommerceCommand}=await import('../../cipher/gateway/dist/commands.js');
  const staffCommand=async(subcommand,options={})=>{let reply='';await respondToCommerceCommand({name:'orders',subcommand,userId:referrer,guildId:guild,isOwner:false,canManage:true,userScopes:[],key:`phase4-${subcommand}-${order.order_id}`,options:{order_id:order.order_id,...options},reply:async(s)=>{reply=s;}},pool);return reply;};
  assert.match(await staffCommand('reject'),/rejected/i);
  assert.equal((await pool.query('SELECT status FROM commerce.orders WHERE order_id=$1',[order.order_id])).rows[0].status,'rejected');
@@ -211,7 +211,7 @@ test('razorpay page: resume hands back the same page and a deployment without on
 });
 
 // --- A12/7C: settlement-month attribution, reward redemption, membership revocation (real PostgreSQL) ---
-const {fulfillOrder}=await import('../../packages/modules/commerce/dist/index.js');
+const {fulfillOrder}=await import('../../shared/modules/commerce/dist/index.js');
 const nowCycle=async()=>(await pool.query("SELECT to_char(now() AT TIME ZONE 'UTC','YYYY-MM') AS c")).rows[0].c;
 
 test('referral settlement months: an earlier cycle code still pays, credited to the settlement cycle',async()=>{

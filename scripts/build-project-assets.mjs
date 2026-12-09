@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { resolve, relative, isAbsolute, extname } from "node:path";
 import { createHash } from "node:crypto";
 const root = fileURLToPath(new URL("../", import.meta.url));
-const publicDir = resolve(root, "apps/dashboard/public");
+const publicDir = resolve(root, "website/dashboard/public");
 await assertOptionalAssetWritesAllowed(publicDir);
 const services = [],
   cards = [],
@@ -81,9 +81,9 @@ services.sort(
   (a, b) => a.game.localeCompare(b.game) || a.name.localeCompare(b.name),
 );
 cards.sort((a, b) => a.card_id.localeCompare(b.card_id));
-await mkdir(resolve(root, "apps/dashboard/lib"), { recursive: true });
+await mkdir(resolve(root, "website/dashboard/lib"), { recursive: true });
 await writeFile(
-  resolve(root, "apps/dashboard/lib/project-assets.json"),
+  resolve(root, "website/dashboard/lib/project-assets.json"),
   JSON.stringify({ services, cards }, null, 2) + "\n",
 );
 console.log(

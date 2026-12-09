@@ -32,16 +32,16 @@ pnpm --filter @ei-point/bot-ai build
 
 Run both identities under `tmux` (or termux-services) so a dropped SSH/session
 does not stop them. Put the values from
-[`infra/phone/cyrene.env.example`](../infra/phone/cyrene.env.example) in an
+[`cyrene/phone.env.example`](../cyrene/phone.env.example) in an
 untracked `cyrene.env` on the device:
 
 ```sh
 set -a; . ./cyrene.env; set +a
 # Cyrene (bot-ai) — TTS is the Piper bridge on this same device.
-node apps/bots/ai/dist/index.js
+node cyrene/gateway/dist/index.js
 # Robin
 BOT_KEY=robin BOT_TOKEN='…' GUILD_ALLOWLIST='id1,id2' \
-  MUSIC_HEALTH_PORT=3105 python apps/bots/music-py/src/main.py
+  MUSIC_HEALTH_PORT=3105 python robin/gateway/src/main.py
 ```
 
 Keep the phone charging, on Wi-Fi, and out of aggressive battery optimisation.
@@ -145,7 +145,7 @@ is not sufficient for two streams (see the benchmark below).
 
 The source-side baseline and the sizing method are in
 [2026-11-09-robin-pool-capacity-benchmark](../audits/2026-11-09-robin-pool-capacity-benchmark.md).
-Run `bench/robin_capacity/runner.py` on the phone before freezing the pool or
+Run `robin/bench/runner.py` on the phone before freezing the pool or
 instance allocation; the development-host result is not a phone result.
 
 ## Robin in proot Debian (required for Discord voice)
@@ -171,10 +171,10 @@ Run the repository from Termux home by binding it into Debian:
 proot-distro login debian \
   --bind "$HOME/ei-point:/root/ei-point" \
   --bind "$HOME/robin.env:/root/robin.env" \
-  -- bash -lc 'set -a; . /root/robin.env; set +a; cd /root/ei-point/apps/bots/music-py; exec /opt/robin-venv/bin/python src/main.py'
+  -- bash -lc 'set -a; . /root/robin.env; set +a; cd /root/ei-point/robin/gateway; exec /opt/robin-venv/bin/python src/main.py'
 ```
 
-- Env: copy [`infra/phone/robin.env.example`](../infra/phone/robin.env.example)
+- Env: copy [`robin/phone.env.example`](../robin/phone.env.example)
   to `~/robin.env` in Termux and edit it there; the bind exposes it as
   `/root/robin.env`. Verified: Robin loads in Debian and stops with
   `BOT_TOKEN is required` until the token and Neon URL are filled.

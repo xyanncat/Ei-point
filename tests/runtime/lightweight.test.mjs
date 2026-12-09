@@ -8,11 +8,12 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const read = (path) => readFileSync(`${root}${path}`, "utf8").replace(/\r\n/gu, "\n");
-const activeBots = ["ai", "commerce", "community", "himiko", "kafka"];
+// One entry per deployed bot root: the root-relative gateway directory.
+const activeBots = ["cyrene/gateway", "cipher/gateway", "silver-wolf/gateway", "himiko/gateway", "kafka/gateway"];
 
 test("active bots write no periodic service-status heartbeat", () => {
   for (const bot of activeBots) {
-    const source = read(`apps/bots/${bot}/src/index.ts`);
+    const source = read(`${bot}/src/index.ts`);
     assert.doesNotMatch(source, /service_status/u, `${bot} must not keep a 5s DB heartbeat`);
     assert.doesNotMatch(source, /setInterval\(\(\) => void updateStatus\(\), 5000\)/u, bot);
   }
@@ -20,7 +21,7 @@ test("active bots write no periodic service-status heartbeat", () => {
 
 test("every active bot exposes a process-only liveness probe and honours Render's PORT", () => {
   for (const bot of activeBots) {
-    const source = read(`apps/bots/${bot}/src/index.ts`);
+    const source = read(`${bot}/src/index.ts`);
     assert.match(source, /\/health\/live/u, `${bot} needs /health/live`);
     assert.match(source, /process\.env\.PORT/u, `${bot} must bind Render's PORT`);
     // Readiness is a live, on-demand check rather than a stale flag.
@@ -29,7 +30,7 @@ test("every active bot exposes a process-only liveness probe and honours Render'
 });
 
 test("the job worker polls slowly through a pool and does not rely on LISTEN", () => {
-  const source = read("apps/workers/src/index.ts");
+  const source = read("website/workers/src/index.ts");
   assert.match(source, /WORKER_POLL_SECONDS \?\? 900/u);
   assert.doesNotMatch(source, /LISTEN ei_jobs/u, "Neon scale-to-zero drops LISTEN sessions");
   assert.match(source, /new Pool\(/u);
@@ -37,7 +38,7 @@ test("the job worker polls slowly through a pool and does not rely on LISTEN", (
 });
 
 test("commerce maintenance is slow by default", () => {
-  const source = read("apps/api/src/app.ts");
+  const source = read("website/api/src/app.ts");
   assert.match(source, /COMMERCE_MAINTENANCE_SECONDS\s*\?\?\s*900/u);
 });
 
@@ -54,19 +55,19 @@ test("nightly Drive backups exist, are encrypted, and never auto-initialise", ()
 });
 
 test("Render templates and the API PORT are ready for the free tier", () => {
-  assert.match(read("apps/api/src/index.ts"), /process\.env\.PORT/u);
-  for (const file of ["api", "bot-kafka", "bot-himiko", "bot-community", "bot-commerce"]) {
-    const template = read(`infra/render/${file}.yaml`);
-    assert.match(template, /plan: free/u, file);
-    assert.match(template, /healthCheckPath: \//u, file);
+  assert.match(read("website/api/src/index.ts"), /process\.env\.PORT/u);
+  for (const root of ["website", "kafka", "himiko", "silver-wolf", "cipher"]) {
+    const template = read(`${root}/render.yaml`);
+    assert.match(template, /plan: free/u, root);
+    assert.match(template, /healthCheckPath: \//u, root);
   }
-  assert.match(read("infra/render/api.yaml"), /dockerCommand: sh \/app\/start-api\.sh/u);
-  assert.match(read("infra/render/start-api.sh"), /workers\/dist\/index\.js/u);
+  assert.match(read("website/render.yaml"), /dockerCommand: sh \/app\/start-api\.sh/u);
+  assert.match(read("website/start-api.sh"), /workers\/dist\/index\.js/u);
   assert.match(read(".github/workflows/migrate-database.yml"), /run-migrations\.mjs/u);
 });
 
 test("the phone env template wires TTS to the device-local Piper bridge", () => {
-  const env = read("infra/phone/cyrene.env.example");
+  const env = read("cyrene/phone.env.example");
   assert.match(env, /TTS_PROVIDER=local/u);
   assert.match(env, /TTS_URL=http:\/\/127\.0\.0\.1:6006\/tts/u);
   assert.match(env, /DATABASE_URL=/u);
@@ -76,7 +77,7 @@ test("the phone env template wires TTS to the device-local Piper bridge", () => 
 });
 
 test("the Robin template targets proot Debian", () => {
-  const env = read("infra/phone/robin.env.example");
+  const env = read("robin/phone.env.example");
   assert.match(env, /BOT_KEY=robin/u);
   assert.match(env, /CACHE_DIR=\/root\/music-cache/u);
   assert.match(env, /MUSIC_HEALTH_PORT=3105/u);
