@@ -2,4 +2,4 @@ export {
   isControlEnabled,
   acknowledgeConfiguration,
   consumeEmbedJob,
-} from "@ei-point/flow";
+} from "@ei-point/website-flow";

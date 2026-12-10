@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { responsePolicy } from "@ei-point/flow";
+import { responsePolicy } from "./flow/index.js";
 import { commerceCommandDefinitions } from "./commands.js";
 
 const EXPECTED = { orders: "private", payment: "private", referral: "private" } as const;

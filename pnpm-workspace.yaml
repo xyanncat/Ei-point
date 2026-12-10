@@ -6,5 +6,3 @@ packages:
   - "robin/*"
   - "cipher/*"
   - "cyrene/*"
-  - "shared/*"
-  - "shared/modules/*"

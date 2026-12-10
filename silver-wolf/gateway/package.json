@@ -6,18 +6,14 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
-    "test": "tsc -p tsconfig.json && node --test dist/*.test.js",
+    "test": "tsc -p tsconfig.json && node --test dist/*.test.js dist/*/*.test.js",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "discord.js": "14.27.0",
     "pg": "8.13.1",
-    "@ei-point/contracts": "workspace:*",
-    "@ei-point/flow": "workspace:*",
-    "@ei-point/module-community": "workspace:*",
-    "@ei-point/module-games": "workspace:*",
-    "@ei-point/module-bot-ui": "workspace:*"
+    "zod": "3.23.8"
   },
   "devDependencies": {
     "typescript": "5.6.3",

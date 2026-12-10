@@ -1,4 +1,4 @@
-import { createInteractionClaims, createWorkGate, deliverCommerceNotifications, dispatchGuildCommand, isControlEnabled, responsePolicy, type CommerceNotificationPayload } from "@ei-point/flow";
+import { createInteractionClaims, createWorkGate, deliverCommerceNotifications, dispatchGuildCommand, isControlEnabled, responsePolicy, type CommerceNotificationPayload } from "./flow/index.js";
 import { createServer } from "node:http";
 import {
   Client,
@@ -12,8 +12,8 @@ import {
 import pg from "pg";
 import { catalogChoices, commerceCommandDefinitions, respondToCommerceCommand } from "./commands.js";
 import { canSettleCommerce } from "./authorization.js";
-import { commonCommandDefinitions, respondToCommonCommand, toEiComponentPayload, withEiEmbedReplies } from "@ei-point/module-bot-ui";
-import { isMasterId } from "@ei-point/contracts";
+import { commonCommandDefinitions, respondToCommonCommand, toEiComponentPayload, withEiEmbedReplies } from "./bot-ui/index.js";
+import { isMasterId } from "./contracts/index.js";
 
 const botKey = process.env.BOT_KEY ?? "cipher";
 const url = process.env.DATABASE_URL;

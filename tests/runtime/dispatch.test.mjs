@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dispatchGuildCommand } from '../../shared/flow/dist/discord-dispatch.js';
-import { createWorkGate, createInteractionClaims } from '../../shared/flow/dist/capacity.js';
+import { dispatchGuildCommand } from '../../silver-wolf/gateway/dist/flow/discord-dispatch.js';
+import { createWorkGate, createInteractionClaims } from '../../silver-wolf/gateway/dist/flow/capacity.js';
 import { communityCommandPermissionDenial } from '../../silver-wolf/gateway/dist/authorization.js';
 
 function fixture(guildId='guild') {

@@ -27,27 +27,9 @@ export const ROOTS = [
 
 const ALL = ROOTS.map((entry) => entry.root);
 
-/** Roots that own a top-level directory; the directory name is the root name. */
+/** Roots that own a top-level directory; the directory name is the root name.
+ *  Every root is self-contained inside its own folder with no shared/ directory. */
 const OWNED_DIRECTORIES = new Map(ROOTS.map((entry) => [entry.root, entry.root]));
-
-/**
- * Shared workspace packages and the roots whose images build them. Transitive
- * through `shared/flow` -> `shared/contracts`, so both reach every TypeScript
- * root.
- */
-export const SHARED_ROOTS = {
-  "shared/contracts": ["website", "kafka", "himiko", "silver-wolf", "cipher", "cyrene"],
-  "shared/flow": ["website", "kafka", "himiko", "silver-wolf", "cipher", "cyrene"],
-  "shared/modules/ai": ["cyrene"],
-  "shared/modules/bot-ui": ["kafka", "himiko", "silver-wolf", "cipher", "cyrene"],
-  "shared/modules/commerce": ["website", "cipher"],
-  "shared/modules/community": ["himiko", "silver-wolf"],
-  "shared/modules/games": ["silver-wolf"],
-  "shared/modules/logging": ["kafka"],
-  "shared/modules/moderation": ["kafka"],
-  "shared/modules/security": ["kafka"],
-  "shared/modules/tts": ["cyrene"],
-};
 
 /** Workspace-wide build inputs: every image installs and builds from these. */
 export const GLOBAL_INPUTS = new Set([
@@ -78,9 +60,6 @@ export function rootsForPath(changedPath) {
   if (GLOBAL_INPUTS.has(path)) return [...ALL];
   for (const [directory, owner] of OWNED_DIRECTORIES) {
     if (path === directory || path.startsWith(`${directory}/`)) return [owner];
-  }
-  for (const [directory, roots] of Object.entries(SHARED_ROOTS)) {
-    if (path === directory || path.startsWith(`${directory}/`)) return [...roots];
   }
   for (const { prefix, roots } of EXTRA_INPUTS) {
     if (path === prefix || path.startsWith(`${prefix}/`)) return [...roots];

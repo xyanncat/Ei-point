@@ -31,24 +31,15 @@ importers:
 
   cipher/gateway:
     dependencies:
-      '@ei-point/contracts':
-        specifier: workspace:*
-        version: link:../../shared/contracts
-      '@ei-point/flow':
-        specifier: workspace:*
-        version: link:../../shared/flow
-      '@ei-point/module-bot-ui':
-        specifier: workspace:*
-        version: link:../../shared/modules/bot-ui
-      '@ei-point/module-commerce':
-        specifier: workspace:*
-        version: link:../../shared/modules/commerce
       discord.js:
         specifier: 14.27.0
         version: 14.27.0
       pg:
         specifier: 8.13.1
         version: 8.13.1
+      zod:
+        specifier: 3.23.8
+        version: 3.23.8
     devDependencies:
       '@types/node':
         specifier: 24.3.0
@@ -68,21 +59,6 @@ importers:
       '@discordjs/voice':
         specifier: 0.19.2
         version: 0.19.2(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(opusscript@0.1.1)
-      '@ei-point/contracts':
-        specifier: workspace:*
-        version: link:../../shared/contracts
-      '@ei-point/flow':
-        specifier: workspace:*
-        version: link:../../shared/flow
-      '@ei-point/module-ai':
-        specifier: workspace:*
-        version: link:../../shared/modules/ai
-      '@ei-point/module-bot-ui':
-        specifier: workspace:*
-        version: link:../../shared/modules/bot-ui
-      '@ei-point/module-tts':
-        specifier: workspace:*
-        version: link:../../shared/modules/tts
       discord.js:
         specifier: 14.27.0
         version: 14.27.0
@@ -95,6 +71,9 @@ importers:
       tweetnacl:
         specifier: 1.0.3
         version: 1.0.3
+      zod:
+        specifier: 3.23.8
+        version: 3.23.8
     devDependencies:
       '@types/node':
         specifier: 24.3.0
@@ -111,24 +90,15 @@ importers:
 
   himiko/gateway:
     dependencies:
-      '@ei-point/contracts':
-        specifier: workspace:*
-        version: link:../../shared/contracts
-      '@ei-point/flow':
-        specifier: workspace:*
-        version: link:../../shared/flow
-      '@ei-point/module-bot-ui':
-        specifier: workspace:*
-        version: link:../../shared/modules/bot-ui
-      '@ei-point/module-community':
-        specifier: workspace:*
-        version: link:../../shared/modules/community
       discord.js:
         specifier: 14.27.0
         version: 14.27.0
       pg:
         specifier: 8.13.1
         version: 8.13.1
+      zod:
+        specifier: 3.23.8
+        version: 3.23.8
     devDependencies:
       '@types/node':
         specifier: 24.3.0
@@ -151,24 +121,6 @@ importers:
       '@ei-point/bot-security':
         specifier: workspace:*
         version: link:../security
-      '@ei-point/contracts':
-        specifier: workspace:*
-        version: link:../../shared/contracts
-      '@ei-point/flow':
-        specifier: workspace:*
-        version: link:../../shared/flow
-      '@ei-point/module-bot-ui':
-        specifier: workspace:*
-        version: link:../../shared/modules/bot-ui
-      '@ei-point/module-logging':
-        specifier: workspace:*
-        version: link:../../shared/modules/logging
-      '@ei-point/module-moderation':
-        specifier: workspace:*
-        version: link:../../shared/modules/moderation
-      '@ei-point/module-security':
-        specifier: workspace:*
-        version: link:../../shared/modules/security
       discord.js:
         specifier: 14.27.0
         version: 14.27.0
@@ -194,18 +146,6 @@ importers:
 
   kafka/moderation:
     dependencies:
-      '@ei-point/contracts':
-        specifier: workspace:*
-        version: link:../../shared/contracts
-      '@ei-point/flow':
-        specifier: workspace:*
-        version: link:../../shared/flow
-      '@ei-point/module-logging':
-        specifier: workspace:*
-        version: link:../../shared/modules/logging
-      '@ei-point/module-moderation':
-        specifier: workspace:*
-        version: link:../../shared/modules/moderation
       discord.js:
         specifier: 14.27.0
         version: 14.27.0
@@ -228,15 +168,6 @@ importers:
 
   kafka/security:
     dependencies:
-      '@ei-point/contracts':
-        specifier: workspace:*
-        version: link:../../shared/contracts
-      '@ei-point/flow':
-        specifier: workspace:*
-        version: link:../../shared/flow
-      '@ei-point/module-security':
-        specifier: workspace:*
-        version: link:../../shared/modules/security
       discord.js:
         specifier: 14.27.0
         version: 14.27.0
@@ -260,138 +191,17 @@ importers:
         specifier: 5.6.3
         version: 5.6.3
 
-  shared/contracts:
-    devDependencies:
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
-  shared/flow:
-    dependencies:
-      '@ei-point/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      zod:
-        specifier: 3.23.8
-        version: 3.23.8
-    devDependencies:
-      '@types/node':
-        specifier: 24.3.0
-        version: 24.3.0
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
-  shared/modules/ai:
-    devDependencies:
-      '@types/node':
-        specifier: 24.3.0
-        version: 24.3.0
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
-  shared/modules/bot-ui:
-    dependencies:
-      discord.js:
-        specifier: 14.27.0
-        version: 14.27.0
-    devDependencies:
-      '@types/node':
-        specifier: 24.3.0
-        version: 24.3.0
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
-  shared/modules/commerce:
-    devDependencies:
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
-  shared/modules/community:
-    dependencies:
-      '@ei-point/flow':
-        specifier: workspace:*
-        version: link:../../flow
-    devDependencies:
-      '@types/node':
-        specifier: 24.3.0
-        version: 24.3.0
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
-  shared/modules/games:
-    dependencies:
-      '@ei-point/flow':
-        specifier: workspace:*
-        version: link:../../flow
-    devDependencies:
-      '@types/node':
-        specifier: 24.3.0
-        version: 24.3.0
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
-  shared/modules/logging:
-    devDependencies:
-      '@types/node':
-        specifier: 24.3.0
-        version: 24.3.0
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
-  shared/modules/moderation:
-    devDependencies:
-      '@types/node':
-        specifier: 24.3.0
-        version: 24.3.0
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
-  shared/modules/security:
-    devDependencies:
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
-  shared/modules/tts:
-    devDependencies:
-      '@types/node':
-        specifier: 24.3.0
-        version: 24.3.0
-      typescript:
-        specifier: 5.6.3
-        version: 5.6.3
-
   silver-wolf/gateway:
     dependencies:
-      '@ei-point/contracts':
-        specifier: workspace:*
-        version: link:../../shared/contracts
-      '@ei-point/flow':
-        specifier: workspace:*
-        version: link:../../shared/flow
-      '@ei-point/module-bot-ui':
-        specifier: workspace:*
-        version: link:../../shared/modules/bot-ui
-      '@ei-point/module-community':
-        specifier: workspace:*
-        version: link:../../shared/modules/community
-      '@ei-point/module-games':
-        specifier: workspace:*
-        version: link:../../shared/modules/games
       discord.js:
         specifier: 14.27.0
         version: 14.27.0
       pg:
         specifier: 8.13.1
         version: 8.13.1
+      zod:
+        specifier: 3.23.8
+        version: 3.23.8
     devDependencies:
       '@types/node':
         specifier: 24.3.0
@@ -410,13 +220,10 @@ importers:
     dependencies:
       '@ei-point/contracts':
         specifier: workspace:*
-        version: link:../../shared/contracts
-      '@ei-point/flow':
+        version: link:../contracts
+      '@ei-point/website-flow':
         specifier: workspace:*
-        version: link:../../shared/flow
-      '@ei-point/module-commerce':
-        specifier: workspace:*
-        version: link:../../shared/modules/commerce
+        version: link:../flow
       fastify:
         specifier: 5.12.7
         version: 5.12.7
@@ -437,11 +244,17 @@ importers:
         specifier: 5.6.3
         version: 5.6.3
 
+  website/contracts:
+    devDependencies:
+      typescript:
+        specifier: 5.6.3
+        version: 5.6.3
+
   website/dashboard:
     dependencies:
       '@ei-point/contracts':
         specifier: workspace:*
-        version: link:../../shared/contracts
+        version: link:../contracts
       '@fontsource-variable/manrope':
         specifier: ^5.3.0
         version: 5.3.0
@@ -480,11 +293,27 @@ importers:
         specifier: 5.6.3
         version: 5.6.3
 
+  website/flow:
+    dependencies:
+      '@ei-point/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      zod:
+        specifier: 3.23.8
+        version: 3.23.8
+    devDependencies:
+      '@types/node':
+        specifier: 24.3.0
+        version: 24.3.0
+      typescript:
+        specifier: 5.6.3
+        version: 5.6.3
+
   website/workers:
     dependencies:
-      '@ei-point/flow':
+      '@ei-point/website-flow':
         specifier: workspace:*
-        version: link:../../shared/flow
+        version: link:../flow
       pg:
         specifier: 8.13.1
         version: 8.13.1

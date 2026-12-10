@@ -7,19 +7,19 @@ import {
   Routes,
 } from "discord.js";
 import pg from "pg";
-import { CommunityService } from "@ei-point/module-community";
-import { EconomyService } from "@ei-point/module-games";
+import { CommunityService } from "./community/index.js";
+import { EconomyService } from "./games/index.js";
 import { commandDefinitions, respondToCommand } from "./commands.js";
 import { communityCommandPermissionDenial } from "./authorization.js";
-import { isMasterId } from "@ei-point/contracts";
-import { commonCommandDefinitions, respondToCommonCommand, withEiEmbedReplies } from "@ei-point/module-bot-ui";
+import { isMasterId } from "./contracts/index.js";
+import { commonCommandDefinitions, respondToCommonCommand, withEiEmbedReplies } from "./bot-ui/index.js";
 import {
   createInteractionClaims,
   createWorkGate,
   dispatchGuildCommand,
   isControlEnabled,
   responsePolicy,
-} from "@ei-point/flow";
+} from "./flow/index.js";
 const botKey = process.env.BOT_KEY ?? "silverwolf";
 
 const url = process.env.DATABASE_URL,

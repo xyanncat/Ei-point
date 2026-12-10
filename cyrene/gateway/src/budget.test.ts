@@ -12,7 +12,7 @@ import {
   TTS_UNITS_PER_USER,
   TTS_UNITS_GLOBAL,
 } from "./budget.js";
-import { unitBudgetExceeded } from "@ei-point/module-ai";
+import { unitBudgetExceeded } from "./ai/index.js";
 
 interface Call { sql: string; params?: unknown[] | undefined }
 

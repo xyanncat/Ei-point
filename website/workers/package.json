@@ -11,7 +11,7 @@
     "test": "tsc -p tsconfig.json && node --test dist/*.test.js"
   },
   "dependencies": {
-    "@ei-point/flow": "workspace:*",
+    "@ei-point/website-flow": "workspace:*",
     "pg": "8.13.1"
   },
   "devDependencies": {

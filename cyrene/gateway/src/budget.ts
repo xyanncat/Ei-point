@@ -12,7 +12,7 @@ import {
   USAGE_UNITS_TODAY_GLOBAL_SQL,
   USAGE_UNITS_TODAY_SQL,
   unitBudgetExceeded,
-} from "@ei-point/module-ai";
+} from "./ai/index.js";
 
 /** Generous defaults catch abuse without touching ordinary customers. */
 export function resolveUnitBudget(raw: string | undefined, variable: string, fallback: number): number {

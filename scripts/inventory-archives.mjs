@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import { createInterface } from "node:readline";
 import assert from "node:assert/strict";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const require = createRequire(join(root, "shared/modules/ai/package.json"));
+const require = createRequire(join(root, "cyrene/gateway/package.json"));
 const ts = require("typescript");
 const literal = n => n && (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) ? n.text : null;
 const safeName = value => typeof value === "string" && /^[\p{L}\p{N}_-]{1,40}$/u.test(value) ? value : null;

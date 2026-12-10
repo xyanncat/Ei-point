@@ -1,5 +1,5 @@
 import { deliverAnnouncement } from "./delivery.js";
-import { applyCommunityConfiguration, createInteractionClaims, createWorkGate, deliverCommunityMessages, dispatchGuildCommand, isControlEnabled, responsePolicy } from "@ei-point/flow";
+import { applyCommunityConfiguration, createInteractionClaims, createWorkGate, deliverCommunityMessages, dispatchGuildCommand, isControlEnabled, responsePolicy } from "./flow/index.js";
 // Himiko owns announcements, welcome/leave events, and community XP/levels.
 
 import { createServer } from "node:http";
@@ -16,8 +16,8 @@ import pg from "pg";
 import { himikoCommandDefinitions, validateAnnounceInput, buildAnnouncePayload } from "./commands.js";
 import { COMMUNITY_ADMIN_COMMANDS, communityCommandDefinitions, respondToCommunityCommand } from "./community-commands.js";
 import { eligibleVoiceXpUsers, voiceXpEventKey } from "./voice-xp.js";
-import { CommunityService } from "@ei-point/module-community";
-import { commonCommandDefinitions, createEiEmbed, toEiComponentPayload, respondToCommonCommand, withEiEmbedReplies } from "@ei-point/module-bot-ui";
+import { CommunityService } from "./community/index.js";
+import { commonCommandDefinitions, createEiEmbed, toEiComponentPayload, respondToCommonCommand, withEiEmbedReplies } from "./bot-ui/index.js";
 
 const botKey = process.env.BOT_KEY ?? "himiko";
 const url = process.env.DATABASE_URL;

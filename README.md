@@ -201,28 +201,27 @@ The music service has Python unit tests under `robin/gateway/tests/`. Commands t
 
 ### Repository map
 
-The repository is split into seven independent deployable roots plus one shared
-tree. Each root carries its own source, Dockerfile, Render blueprint, README
-and env example, so a bot can be worked on without disturbing the others.
+The repository is split into seven independent deployable roots, with no `shared/`
+folder. Each root carries its own source, modules, runtime helpers, Dockerfile,
+Render blueprint, README and env example, so any bot or the website can be
+worked on individually without disturbing the others.
 
 ```text
-website/               API, dashboard and job worker (the public site)
+website/               API, dashboard, job worker, contracts and website flow
   api/                 Fastify API, authentication, commerce and readiness
   dashboard/           Next.js public site and dashboard
   workers/             Background jobs, outbox, and maintenance work
+  contracts/           Website API and dashboard contract types
+  flow/                Website lifecycle, controls, and embed delivery
 kafka/                 Security and moderation bot
-  gateway/             Discord gateway
+  gateway/             Discord gateway (with local flow and bot-ui helpers)
   security/            Lockdown, snapshots, trust (build-time library)
-  moderation/          Cases, sanctions, expiry (build-time library)
+  moderation/          Cases, sanctions, expiry, logging (build-time library)
 himiko/                Community bot: welcome/leave, XP, announcements
 silver-wolf/           Cards, trades and the community economy
 robin/                 Music bot (Python) and its capacity benchmark
 cipher/                Commerce: orders, payments, claims, settlement
 cyrene/                AI chat, persona and voice, plus fine-tuning tooling
-shared/                Libraries consumed by more than one root
-  flow/                Shared lifecycle, authorization and runtime controls
-  modules/              Domain logic for AI, commerce, games, moderation, security, TTS
-  contracts/            Shared API and event contracts
 infra/
   postgres/             Migrations, roles and database bootstrap
 docs/

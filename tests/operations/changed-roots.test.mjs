@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
-import { ROOTS, SHARED_ROOTS, rootsForPath, matrixFor } from "../../scripts/changed-roots.mjs";
+import { ROOTS, rootsForPath, matrixFor } from "../../scripts/changed-roots.mjs";
 
 const repo = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -22,17 +22,13 @@ test("a change inside a root rebuilds only that root", () => {
   assert.deepEqual(rootsForPath("cyrene/gateway/src/tts.ts"), ["cyrene"]);
 });
 
-test("a shared package rebuilds exactly the roots that build it", () => {
-  // `shared/flow` and `shared/contracts` reach every TypeScript root.
-  const flow = rootsForPath("shared/flow/src/index.ts");
-  assert.ok(flow.includes("website") && flow.includes("kafka") && flow.includes("cyrene"));
-  assert.ok(!flow.includes("robin"), "robin is Python and does not build shared packages");
-
-  // Module-level packages stay narrow.
-  assert.deepEqual(rootsForPath("shared/modules/games/src/index.ts"), ["silver-wolf"]);
-  assert.deepEqual(rootsForPath("shared/modules/tts/src/index.ts"), ["cyrene"]);
-  assert.deepEqual(rootsForPath("shared/modules/moderation/src/index.ts"), ["kafka"]);
-  assert.deepEqual(rootsForPath("shared/modules/commerce/src/index.ts").sort(), ["cipher", "website"]);
+test("every root is self-contained with no shared directory", () => {
+  assert.equal(existsSync(resolve(repo, "shared")), false, "shared/ directory must not exist");
+  assert.deepEqual(rootsForPath("website/contracts/src/index.ts"), ["website"]);
+  assert.deepEqual(rootsForPath("silver-wolf/gateway/src/games/index.ts"), ["silver-wolf"]);
+  assert.deepEqual(rootsForPath("cyrene/gateway/src/tts-core/index.ts"), ["cyrene"]);
+  assert.deepEqual(rootsForPath("kafka/moderation/src/rules.ts"), ["kafka"]);
+  assert.deepEqual(rootsForPath("cipher/gateway/src/commerce/index.ts"), ["cipher"]);
 });
 
 test("workspace-wide build inputs rebuild every root", () => {
@@ -52,17 +48,8 @@ test("documentation and test changes rebuild no image", () => {
   }
 });
 
-test("the shared map only names roots that exist", () => {
-  const names = new Set(ROOTS.map((entry) => entry.root));
-  for (const [directory, roots] of Object.entries(SHARED_ROOTS)) {
-    assert.ok(directory.startsWith("shared/"), `${directory} must live under shared/`);
-    assert.ok(roots.length > 0, `${directory} must reach at least one root`);
-    for (const name of roots) assert.ok(names.has(name), `${directory} names unknown root ${name}`);
-  }
-});
-
 test("the image matrix carries a buildable Dockerfile for every entry", () => {
-  const matrix = matrixFor(["kafka/gateway/src/index.ts", "shared/modules/games/src/index.ts"]);
+  const matrix = matrixFor(["kafka/gateway/src/index.ts", "silver-wolf/gateway/src/games/index.ts"]);
   const roots = matrix.map((entry) => entry.root);
   assert.deepEqual(roots.sort(), ["kafka", "silver-wolf"]);
   for (const entry of matrix) {

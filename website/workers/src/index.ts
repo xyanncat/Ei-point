@@ -6,7 +6,7 @@ import { SUPPORTED_LEASE_SQL, scheduleCommerceExpiry, runCommerceExpiry, recover
 // SQL maintenance leases only supported kinds; unknown jobs remain visible for operator action.
 import pg from "pg";
 const { Pool } = pg;
-import { nextBackoffMs } from "@ei-point/flow";
+import { nextBackoffMs } from "@ei-point/website-flow";
 import {
   installRejectionHandler,
   onShutdown,
@@ -14,7 +14,7 @@ import {
   registeredBotToken,
   sendDashboardEmbed,
   type ControlQuery,
-} from "@ei-point/flow";
+} from "@ei-point/website-flow";
 
 installRejectionHandler();
 

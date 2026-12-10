@@ -14,7 +14,7 @@ import {
   cycleFor,
   rewardCreditFor,
   type OrderStatus,
-} from "@ei-point/module-commerce";
+} from "./commerce/index.js";
 
 export interface CommerceCommandRequest {
   name: string;

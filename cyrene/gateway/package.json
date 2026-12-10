@@ -6,21 +6,17 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
-    "test": "tsx --test src/persona.test.ts src/commands.test.ts src/response-policy.test.ts src/tts.test.ts src/voice-video.test.ts src/providers.test.ts src/budget.test.ts src/budget-flow.test.ts",
+    "test": "tsx --test src/persona.test.ts src/commands.test.ts src/response-policy.test.ts src/tts.test.ts src/voice-video.test.ts src/providers.test.ts src/budget.test.ts src/budget-flow.test.ts src/ai/index.test.ts src/tts-core/index.test.ts src/bot-ui/index.test.ts src/flow/controls.test.ts src/flow/embed-delivery.test.ts src/flow/lifecycle.test.ts src/flow/response-policy.test.ts",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "discord.js": "14.27.0",
     "@discordjs/voice": "0.19.2",
-    "@ei-point/flow": "workspace:*",
-    "@ei-point/contracts": "workspace:*",
-    "@ei-point/module-ai": "workspace:*",
-    "@ei-point/module-tts": "workspace:*",
-    "@ei-point/module-bot-ui": "workspace:*",
     "pg": "8.13.1",
     "opusscript": "0.1.1",
-    "tweetnacl": "1.0.3"
+    "tweetnacl": "1.0.3",
+    "zod": "3.23.8"
   },
   "devDependencies": {
     "typescript": "5.6.3",

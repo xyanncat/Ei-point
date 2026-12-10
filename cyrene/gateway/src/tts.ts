@@ -17,7 +17,7 @@ import {
   TTS_DEADLINE_MS,
   TTS_MAX_CHARS,
   type TtsSynthesizeFn,
-} from "@ei-point/module-tts";
+} from "./tts-core/index.js";
 import { createFailureGate, fetchWithBoundedRetry, readBoundedBody } from "./http.js";
 import { releaseUnitReservation, reserveUnitBudget, settleUnitUsage } from "./budget.js";
 

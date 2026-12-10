@@ -5,7 +5,7 @@ import {
   communityCommandDefinitions,
   respondToCommunityCommand,
 } from "./community-commands.js";
-import type { CommunityService } from "@ei-point/module-community";
+import type { CommunityService } from "./community/index.js";
 
 test("Himiko registers community setup, XP, and leaderboard commands", () => {
   assert.deepEqual(communityCommandDefinitions.map((command) => command.name), [

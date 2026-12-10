@@ -8,7 +8,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const contract = resolve(root, "shared/contracts/src/dashboard-api.ts");
+const contract = resolve(root, "website/contracts/src/dashboard-api.ts");
 const normalize = (text) => text.replace(/\r\n/gu, "\n");
 
 function generate() {

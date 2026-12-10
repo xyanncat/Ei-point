@@ -1,7 +1,7 @@
 import { it } from "node:test";
 import assert from "node:assert/strict";
 import type { Pool } from "pg";
-import { snapshotChecksum } from "@ei-point/module-security";
+import { snapshotChecksum } from "./rules.js";
 import { respondToSecurityCommand, type SecurityCommandRequest } from "./commands.js";
 function request(overrides: Partial<SecurityCommandRequest>): SecurityCommandRequest {
   return { name: "security", subcommandGroup: "snapshot", subcommand: "restore", options: { snapshot_id: "snapshot" },

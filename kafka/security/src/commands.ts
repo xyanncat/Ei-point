@@ -9,7 +9,7 @@ import {
   WHITELIST_ADD_SQL,
   SAVE_SNAPSHOT_SQL,
   RECORD_INCIDENT_SQL,
-} from "@ei-point/module-security";
+} from "./rules.js";
 
 export interface SecurityCommandRequest {
   name: string;

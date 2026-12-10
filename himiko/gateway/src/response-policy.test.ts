@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { responsePolicy } from "@ei-point/flow";
+import { responsePolicy } from "./flow/index.js";
 import { himikoCommandDefinitions } from "./commands.js";
 import { COMMUNITY_ADMIN_COMMANDS, communityCommandDefinitions } from "./community-commands.js";
 

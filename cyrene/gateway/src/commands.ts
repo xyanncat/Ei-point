@@ -14,7 +14,7 @@ import {
   USAGE_UNITS_TODAY_SQL,
   type ChatMessage,
   type ProviderResult,
-} from "@ei-point/module-ai";
+} from "./ai/index.js";
 
 export interface AiCommandRequest {
   name: string;

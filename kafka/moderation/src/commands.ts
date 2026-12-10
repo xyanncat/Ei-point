@@ -17,7 +17,7 @@ import {
   SANCTION_UNLOCK_SQL,
   sanctionLockKey,
   type CaseKind,
-} from "@ei-point/module-moderation";
+} from "./rules.js";
 
 export interface ModerationCommandRequest {
   name: string;

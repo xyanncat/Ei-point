@@ -12,8 +12,8 @@ import {
   consumeEmbedJob,
   transaction,
   deliverCommunityMessages,
-} from "../../shared/flow/dist/index.js";
-import { CommunityService } from "../../shared/modules/community/dist/index.js";
+} from "../../himiko/gateway/dist/flow/index.js";
+import { CommunityService } from "../../himiko/gateway/dist/community/index.js";
 let server, pool;
 const guild = "100000000000000001",
   identity = "custom-crew";

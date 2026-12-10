@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { responsePolicy } from "@ei-point/flow";
+import { responsePolicy } from "./flow/index.js";
 import { commandDefinitions } from "./commands.js";
 
 /** Server configuration and catalog administration reply privately; member commands reply publicly. */

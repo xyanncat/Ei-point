@@ -1,6 +1,6 @@
 import { captureGuild, restoreGuild } from "@ei-point/bot-security/dist/snapshot.js";
 import { applyLockdown } from "@ei-point/bot-security/dist/lockdown.js";
-import { isControlEnabled, createInteractionClaims, createWorkGate, dispatchGuildCommand, responsePolicy } from "@ei-point/flow";
+import { isControlEnabled, createInteractionClaims, createWorkGate, dispatchGuildCommand, responsePolicy } from "./flow/index.js";
 // Kafka: merged security + moderation + logging gateway (identity `kafka`).
 // Single gateway connection serving both command trees. Replaces the
 // transitional bot-security + bot-moderation pair sharing one token.
@@ -24,12 +24,12 @@ import {
   RECORD_INCIDENT_SQL,
   WHITELIST_CHECK_SQL,
   type GuardedAction,
-} from "@ei-point/module-security";
-import { buildLogEvent } from "@ei-point/module-logging";
-import { CLAIM_DUE_EXPIRY_SQL, CLEAR_EXPIRY_SQL, RETRY_EXPIRY_SQL, SANCTION_LOCK_SQL, SANCTION_UNLOCK_SQL, expiryBackoffSeconds, reconcileExpiry, reconcileTemporaryEffect, sanctionLockKey, sanctionLookupOutcome, temporaryRoleCleanupPlan } from "@ei-point/module-moderation";
+} from "@ei-point/bot-security/dist/rules.js";
+import { buildLogEvent } from "@ei-point/bot-moderation/dist/logging.js";
+import { CLAIM_DUE_EXPIRY_SQL, CLEAR_EXPIRY_SQL, RETRY_EXPIRY_SQL, SANCTION_LOCK_SQL, SANCTION_UNLOCK_SQL, expiryBackoffSeconds, reconcileExpiry, reconcileTemporaryEffect, sanctionLockKey, sanctionLookupOutcome, temporaryRoleCleanupPlan } from "@ei-point/bot-moderation/dist/rules.js";
 import { securityCommandDefinitions, respondToSecurityCommand } from "@ei-point/bot-security/dist/commands.js";
 import { moderationCommandDefinitions, respondToModerationCommand } from "@ei-point/bot-moderation/dist/commands.js";
-import { commonCommandDefinitions, respondToCommonCommand, withEiEmbedReplies } from "@ei-point/module-bot-ui";
+import { commonCommandDefinitions, respondToCommonCommand, withEiEmbedReplies } from "./bot-ui/index.js";
 
 const botKey = process.env.BOT_KEY ?? "kafka";
 const url = process.env.DATABASE_URL;

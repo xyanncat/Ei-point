@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {respondToCommerceCommand,catalogChoices,type CommerceCommandRequest} from "./commands.js";
 import {canSettleCommerce} from "./authorization.js";
-import {executeClaim,executeReject,executeSettle} from "@ei-point/module-commerce";
+import {executeClaim,executeReject,executeSettle} from "./commerce/index.js";
 const guild="100000000000000001",buyer="200000000000000001";
 test("status scopes target guild and buyer; staff privilege stays within guild",async()=>{
  for(const canManage of [false,true]){let checked=false;let reply="";const pool={query:async(sql:string,p:unknown[])=>{assert.match(sql,/guild_id=\$2/);assert.match(sql,/buyer_id=\$3/);assert.deepEqual(p,["foreign-order",guild,buyer,canManage]);checked=true;return {rows:[]};}};

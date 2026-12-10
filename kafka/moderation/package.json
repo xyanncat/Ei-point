@@ -12,10 +12,6 @@
   },
   "dependencies": {
     "discord.js": "14.27.0",
-    "@ei-point/flow": "workspace:*",
-    "@ei-point/contracts": "workspace:*",
-    "@ei-point/module-moderation": "workspace:*",
-    "@ei-point/module-logging": "workspace:*",
     "pg": "8.13.1"
   },
   "devDependencies": {

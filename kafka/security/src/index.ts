@@ -1,6 +1,6 @@
 import { captureGuild, restoreGuild } from "./snapshot.js";
 import { applyLockdown } from "./lockdown.js";
-import { isControlEnabled } from "@ei-point/flow";
+import { isControlEnabled } from "./controls.js";
 import { createServer } from "node:http";
 import {
   AuditLogEvent,
@@ -18,7 +18,7 @@ import {
   RECORD_INCIDENT_SQL,
   WHITELIST_CHECK_SQL,
   type GuardedAction,
-} from "@ei-point/module-security";
+} from "./rules.js";
 import { securityCommandDefinitions, respondToSecurityCommand } from "./commands.js";
 
 const botKey = process.env.BOT_KEY ?? "kafka";

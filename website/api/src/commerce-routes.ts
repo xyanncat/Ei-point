@@ -1,4 +1,4 @@
-import { QUOTE_REWARD_CREDIT_SQL, RELEASE_EXPIRED_ORDER_REWARDS_SQL, RELEASE_ORDER_REWARDS_SQL, RESERVE_REWARDS_SQL, REVOKE_MEMBERSHIP_SQL, fulfillOrder, rewardCreditFor } from "@ei-point/module-commerce";
+import { QUOTE_REWARD_CREDIT_SQL, RELEASE_EXPIRED_ORDER_REWARDS_SQL, RELEASE_ORDER_REWARDS_SQL, RESERVE_REWARDS_SQL, REVOKE_MEMBERSHIP_SQL, fulfillOrder, rewardCreditFor } from "./commerce/index.js";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 export type CommerceQuery = (sql:string, params?:unknown[])=>Promise<Record<string,any>[]>;

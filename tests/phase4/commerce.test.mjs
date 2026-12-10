@@ -211,7 +211,7 @@ test('razorpay page: resume hands back the same page and a deployment without on
 });
 
 // --- A12/7C: settlement-month attribution, reward redemption, membership revocation (real PostgreSQL) ---
-const {fulfillOrder}=await import('../../shared/modules/commerce/dist/index.js');
+const {fulfillOrder}=await import('../../website/api/dist/commerce/index.js');
 const nowCycle=async()=>(await pool.query("SELECT to_char(now() AT TIME ZONE 'UTC','YYYY-MM') AS c")).rows[0].c;
 
 test('referral settlement months: an earlier cycle code still pays, credited to the settlement cycle',async()=>{

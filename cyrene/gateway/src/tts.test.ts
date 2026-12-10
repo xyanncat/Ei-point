@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import type { Pool } from "pg";
-import * as ttsModule from "@ei-point/module-tts";
+import * as ttsModule from "./tts-core/index.js";
 import { respondToTtsCommand, ttsCommandDefinitions, type TtsCommandContext } from "./tts.js";
 
 const pool = {} as Pool;

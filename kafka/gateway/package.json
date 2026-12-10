@@ -7,18 +7,13 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.json && node --test dist/*/*.test.js"
   },
   "dependencies": {
     "discord.js": "14.27.0",
-    "@ei-point/flow": "workspace:*",
-    "@ei-point/contracts": "workspace:*",
-    "@ei-point/module-security": "workspace:*",
-    "@ei-point/module-moderation": "workspace:*",
-    "@ei-point/module-logging": "workspace:*",
     "@ei-point/bot-security": "workspace:*",
     "@ei-point/bot-moderation": "workspace:*",
-    "@ei-point/module-bot-ui": "workspace:*",
     "pg": "8.13.1",
     "zod": "3.23.8"
   },

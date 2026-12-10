@@ -15,7 +15,7 @@ import openapi from "./openapi.json" with { type: "json" };
 import { registerCommerceRoutes, maintainCommerce } from "./commerce-routes.js";
 import { registerControlRoutes } from "./control-routes.js";
 import { channelPermissions, canSendEmbed } from "./channel-permissions.js";
-import { registeredBotToken } from "@ei-point/flow";
+import { registeredBotToken } from "@ei-point/website-flow";
 import { Roles, resolvePreview, type Role } from "./roles.js";
 
 type Query = (

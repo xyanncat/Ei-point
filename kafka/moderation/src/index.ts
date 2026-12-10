@@ -1,4 +1,4 @@
-import { isControlEnabled } from "@ei-point/flow";
+import { isControlEnabled } from "./controls.js";
 import { createServer } from "node:http";
 import {
   ChannelType,
@@ -11,7 +11,7 @@ import {
   Routes,
 } from "discord.js";
 import pg from "pg";
-import { buildLogEvent } from "@ei-point/module-logging";
+import { buildLogEvent } from "./logging.js";
 import { moderationCommandDefinitions, respondToModerationCommand } from "./commands.js";
 
 const botKey = process.env.BOT_KEY ?? "kafka";

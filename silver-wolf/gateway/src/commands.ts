@@ -2,8 +2,8 @@ import { ChannelType, SlashCommandBuilder } from "discord.js";
 import {
   renderWelcome,
   type CommunityService,
-} from "@ei-point/module-community";
-import type { EconomyService } from "@ei-point/module-games";
+} from "./community/index.js";
+import type { EconomyService } from "./games/index.js";
 
 export interface CommandRequest {
   name: string;

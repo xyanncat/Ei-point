@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import { acquireVoiceLease } from "./voice-lease.js";
 import { renderVoiceVideo } from "./voice-video.js";
-import { isControlEnabled, responsePolicy } from "@ei-point/flow";
+import { isControlEnabled, responsePolicy } from "./flow/index.js";
 import { createServer } from "node:http";
 import {
   Client,
@@ -13,11 +13,11 @@ import {
   Routes,
 } from "discord.js";
 import pg from "pg";
-import { commonCommandDefinitions, createVoiceMediaCard, respondToCommonCommand, toEiEmbedPayload, withEiEmbedReplies } from "@ei-point/module-bot-ui";
+import { commonCommandDefinitions, createVoiceMediaCard, respondToCommonCommand, toEiEmbedPayload, withEiEmbedReplies } from "./bot-ui/index.js";
 import {
   createRouter,
   makeHttpProvider,
-} from "@ei-point/module-ai";
+} from "./ai/index.js";
 import { Readable } from "node:stream";
 import {
   aiCommandDefinitions,
@@ -27,7 +27,7 @@ import {
 } from "./commands.js";
 import { synthesizeSpeech, ttsCommandDefinitions, respondToTtsCommand, ttsProviderName } from "./tts.js";
 import { releaseUnitReservation, reserveUnitBudget, settleUnitUsage } from "./budget.js";
-import { extractVoiceChatText, splitSpeechChunks, TTS_CHUNK_CHARS, TTS_MAX_CHARS } from "@ei-point/module-tts";
+import { extractVoiceChatText, splitSpeechChunks, TTS_CHUNK_CHARS, TTS_MAX_CHARS } from "./tts-core/index.js";
 import { prepareCyrenePersonaPrompt } from "./persona.js";
 
 const ALL_AI_COMMANDS = [...commonCommandDefinitions(), ...aiCommandDefinitions, ...ttsCommandDefinitions];

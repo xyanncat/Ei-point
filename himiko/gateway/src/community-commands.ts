@@ -1,5 +1,5 @@
 import { ChannelType, SlashCommandBuilder } from "discord.js";
-import { renderWelcome, type CommunityService, type CommunitySettings } from "@ei-point/module-community";
+import { renderWelcome, type CommunityService, type CommunitySettings } from "./community/index.js";
 
 const simple = (name: string, description: string) =>
   new SlashCommandBuilder().setName(name).setDescription(description).setDMPermission(false);

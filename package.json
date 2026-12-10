@@ -10,15 +10,15 @@
   "scripts": {
     "dev": "pnpm -r dev",
     "build": "pnpm -r build",
-    "test": "pnpm --filter @ei-point/contracts build && pnpm --filter @ei-point/flow build && pnpm -r test && pnpm test:phase6 && pnpm test:phase4 && node --test tests/controls/database.test.mjs && pnpm --filter @ei-point/bot-ai build && node --test tests/ai/*.test.mjs tests/workers/*.test.mjs tests/operations/*.test.mjs tests/runtime/*.test.mjs tests/moderation/*.test.mjs",
+    "test": "pnpm --filter @ei-point/contracts build && pnpm --filter @ei-point/website-flow build && pnpm --filter @ei-point/bot-security build && pnpm --filter @ei-point/bot-moderation build && pnpm -r test && pnpm test:phase6 && pnpm test:phase4 && node --test tests/controls/database.test.mjs && pnpm --filter @ei-point/bot-ai build && node --test tests/ai/*.test.mjs tests/workers/*.test.mjs tests/operations/*.test.mjs tests/runtime/*.test.mjs tests/moderation/*.test.mjs",
     "lint": "pnpm -r lint",
-    "typecheck": "pnpm --filter @ei-point/contracts build && pnpm --filter @ei-point/flow build && pnpm --filter @ei-point/module-games build && pnpm --filter @ei-point/module-community build && pnpm -r typecheck",
+    "typecheck": "pnpm --filter @ei-point/contracts build && pnpm --filter @ei-point/website-flow build && pnpm --filter @ei-point/bot-security build && pnpm --filter @ei-point/bot-moderation build && pnpm -r typecheck",
     "migrate": "node infra/postgres/run-migrations.mjs",
     "verify": "node scripts/verify-project.mjs",
     "test:browser": "pnpm --filter @ei-point/dashboard build && playwright test",
-    "generate:dashboard-api": "openapi-typescript website/api/src/openapi.json -o shared/contracts/src/dashboard-api.ts",
-    "test:phase6": "pnpm --filter @ei-point/flow build && pnpm --filter @ei-point/module-games build && pnpm --filter @ei-point/module-community build && pnpm --filter @ei-point/bot-community build && node --test tests/phase6/*.test.mjs",
-    "test:phase4": "pnpm --filter @ei-point/contracts build && pnpm --filter @ei-point/module-commerce build && pnpm --filter @ei-point/api build && pnpm --filter @ei-point/bot-commerce build && node --test tests/phase4/*.test.mjs"
+    "generate:dashboard-api": "openapi-typescript website/api/src/openapi.json -o website/contracts/src/dashboard-api.ts",
+    "test:phase6": "pnpm --filter @ei-point/bot-himiko build && pnpm --filter @ei-point/bot-community build && node --test tests/phase6/*.test.mjs",
+    "test:phase4": "pnpm --filter @ei-point/contracts build && pnpm --filter @ei-point/website-flow build && pnpm --filter @ei-point/api build && pnpm --filter @ei-point/bot-commerce build && node --test tests/phase4/*.test.mjs"
   },
   "dependencies": {
     "pg": "8.13.1"
