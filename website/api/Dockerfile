@@ -12,7 +12,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build --chown=node:node /release /app
 COPY --from=build --chown=node:node /release-workers /app/workers
-COPY --chown=node:node website/start-api.sh /app/start-api.sh
+COPY --chown=node:node start-api.sh /app/start-api.sh
 COPY --from=build --chown=node:node /app/infra/postgres /app/infra/postgres
 USER node
 CMD ["node", "dist/index.js"]

@@ -7,7 +7,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    dockerContext: .
+    dockerContext: ./kafka
     dockerfilePath: ./kafka/gateway/Dockerfile
     healthCheckPath: /health/live
     envVars:

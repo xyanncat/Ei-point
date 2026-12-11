@@ -1,0 +1,6 @@
+packages:
+  - "api"
+  - "contracts"
+  - "dashboard"
+  - "flow"
+  - "workers"

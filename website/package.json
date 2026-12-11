@@ -1,0 +1,35 @@
+{
+  "name": "ei-point-website",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=18.18",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev": "pnpm -r dev",
+    "build": "pnpm -r build",
+    "test": "pnpm --filter @ei-point/contracts build && pnpm --filter @ei-point/website-flow build && pnpm -r test && pnpm --filter @ei-point/api build && pnpm --filter @ei-point/workers build && node --test tests/phase4/*.test.mjs tests/workers/*.test.mjs tests/operations/*.test.mjs",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm --filter @ei-point/contracts build && pnpm --filter @ei-point/website-flow build && pnpm -r typecheck",
+    "migrate": "node infra/postgres/run-migrations.mjs",
+    "test:browser": "pnpm --filter @ei-point/dashboard build && playwright test",
+    "generate:dashboard-api": "openapi-typescript api/src/openapi.json -o contracts/src/dashboard-api.ts"
+  },
+  "dependencies": {
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/pg": "8.11.10",
+    "embedded-postgres": "17.5.0-beta.15",
+    "openapi-typescript": "7.10.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "undici": "7.29.1",
+      "postcss": "8.5.23"
+    }
+  }
+}

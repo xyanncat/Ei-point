@@ -6,7 +6,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    dockerContext: .
+    dockerContext: ./himiko
     dockerfilePath: ./himiko/gateway/Dockerfile
     healthCheckPath: /health/live
     envVars:

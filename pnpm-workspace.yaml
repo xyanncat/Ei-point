@@ -1,8 +1,0 @@
-packages:
-  - "website/*"
-  - "kafka/*"
-  - "himiko/*"
-  - "silver-wolf/*"
-  - "robin/*"
-  - "cipher/*"
-  - "cyrene/*"

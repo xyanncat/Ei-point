@@ -9,8 +9,8 @@ FROM node:24.8.0-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production
 ENV HOSTNAME=0.0.0.0
-COPY --from=build --chown=node:node /app/website/dashboard/.next-production/standalone ./
-COPY --from=build --chown=node:node /app/website/dashboard/.next-production/static ./website/dashboard/.next-production/static
-COPY --from=build --chown=node:node /app/website/dashboard/public ./website/dashboard/public
+COPY --from=build --chown=node:node /app/dashboard/.next-production/standalone ./
+COPY --from=build --chown=node:node /app/dashboard/.next-production/static ./dashboard/.next-production/static
+COPY --from=build --chown=node:node /app/dashboard/public ./dashboard/public
 USER node
-CMD ["node", "website/dashboard/server.js"]
+CMD ["node", "dashboard/server.js"]

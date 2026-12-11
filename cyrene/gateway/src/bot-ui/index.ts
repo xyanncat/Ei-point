@@ -14,17 +14,17 @@ import {
 } from "discord.js";
 
 const REPO_RAW_BASE =
-  "https://raw.githubusercontent.com/xyanncat/Ei-point/main/project%20assets/bots";
+  "https://raw.githubusercontent.com/xyanncat/Ei-point/main";
 
-/** Per-identity artwork from `project assets/bots/<Bot>/embed.png`. This is the
+/** Per-identity artwork from `<bot>/assets/embed.png`. This is the
  *  default; `EI_POINT_EMBED_IMAGE_<IDENTITY>` overrides a single bot if needed. */
 export const IDENTITY_IMAGES = {
-  kafka: `${REPO_RAW_BASE}/Kafka/embed.png`,
-  cyrene: `${REPO_RAW_BASE}/Cyrene/embed.png`,
-  robin: `${REPO_RAW_BASE}/Robin/embed.png`,
-  cipher: `${REPO_RAW_BASE}/Cipher/embed.png`,
-  silverwolf: `${REPO_RAW_BASE}/Silver%20Wolf/embed.png`,
-  himiko: `${REPO_RAW_BASE}/Himiko/embed.png`,
+  kafka: `${REPO_RAW_BASE}/kafka/assets/embed.png`,
+  cyrene: `${REPO_RAW_BASE}/cyrene/assets/embed.png`,
+  robin: `${REPO_RAW_BASE}/robin/assets/embed.png`,
+  cipher: `${REPO_RAW_BASE}/cipher/assets/embed.png`,
+  silverwolf: `${REPO_RAW_BASE}/silverwolf/assets/embed.png`,
+  himiko: `${REPO_RAW_BASE}/himiko/assets/embed.png`,
 } as const;
 
 /** Per-identity character themes (owner request 2026-10-18), grounded in each

@@ -46,13 +46,13 @@ test("each identity uses its own artwork without a shared default", () => {
   delete process.env.EI_POINT_EMBED_IMAGE_CYRENE;
   delete process.env.EI_POINT_EMBED_IMAGE_CIPHER;
   try {
-    assert.match(resolveEmbedImage("cyrene") ?? "", /\/Cyrene\/embed\.png$/);
-    assert.match(resolveEmbedImage("robin") ?? "", /\/Robin\/embed\.png$/);
-    assert.match(resolveEmbedImage("silverwolf") ?? "", /\/Silver%20Wolf\/embed\.png$/);
+    assert.match(resolveEmbedImage("cyrene") ?? "", /\/cyrene\/assets\/embed\.png$/);
+    assert.match(resolveEmbedImage("robin") ?? "", /\/robin\/assets\/embed\.png$/);
+    assert.match(resolveEmbedImage("silverwolf") ?? "", /\/silverwolf\/assets\/embed\.png$/);
     assert.equal(resolveEmbedImage("unknown"), undefined);
     const embed = createEiEmbed({ title: "Test", description: "Body", imageKey: "cyrene" }).toJSON();
-    assert.match(embed.image?.url ?? "", /\/Cyrene\/embed\.png$/);
-    assert.ok(JSON.stringify(toEiComponentPayload({ content: "Hello" }, "cipher")).includes("/Cipher/embed.png"));
+    assert.match(embed.image?.url ?? "", /\/cyrene\/assets\/embed\.png$/);
+    assert.ok(JSON.stringify(toEiComponentPayload({ content: "Hello" }, "cipher")).includes("/cipher/assets/embed.png"));
   } finally {
     if (previousShared === undefined) delete process.env.EI_POINT_EMBED_IMAGE_URL;
     else process.env.EI_POINT_EMBED_IMAGE_URL = previousShared;

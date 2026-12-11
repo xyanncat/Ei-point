@@ -759,19 +759,19 @@ class SearchPickerView(discord.ui.View):
 guild_panels: dict[str, discord.Message] = {}
 
 
-# Robin's palette and emblem come from her own artwork (project assets/bots/Robin/embed.png).
+# Robin's palette and emblem come from her own artwork (robin/assets/embed.png).
 ROBIN_EMBLEM = "🕊️"
 
 
-# Per-identity artwork from `project assets/bots/<Bot>/embed.png`. This is the
+# Per-identity artwork from `<bot>/assets/embed.png`. This is the
 # default; EI_POINT_EMBED_IMAGE_<IDENTITY> overrides a single bot if needed.
 IDENTITY_IMAGES = {
-    "kafka": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/project%20assets/bots/Kafka/embed.png",
-    "cyrene": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/project%20assets/bots/Cyrene/embed.png",
-    "robin": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/project%20assets/bots/Robin/embed.png",
-    "cipher": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/project%20assets/bots/Cipher/embed.png",
-    "silverwolf": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/project%20assets/bots/Silver%20Wolf/embed.png",
-    "himiko": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/project%20assets/bots/Himiko/embed.png",
+    "kafka": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/kafka/assets/embed.png",
+    "cyrene": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/cyrene/assets/embed.png",
+    "robin": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/robin/assets/embed.png",
+    "cipher": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/cipher/assets/embed.png",
+    "silverwolf": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/silverwolf/assets/embed.png",
+    "himiko": "https://raw.githubusercontent.com/xyanncat/Ei-point/main/himiko/assets/embed.png",
 }
 
 

@@ -74,7 +74,7 @@ class RobinEmbedContractTest(unittest.TestCase):
         self.assertIn("respond = embed_reply_helper(respond)", self.text)
         self.assertIn("EI_POINT_EMBED_IMAGE_", self.text)
         self.assertIn("IDENTITY_IMAGES", self.text)
-        self.assertIn("/Robin/embed.png", self.text)
+        self.assertIn("/robin/assets/embed.png", self.text)
         functions = {
             node.name
             for node in self.tree.body

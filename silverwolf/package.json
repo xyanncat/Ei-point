@@ -1,0 +1,22 @@
+{
+  "name": "ei-point-silverwolf",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=18.18",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev": "pnpm -r dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test && node --test tests/phase6/*.test.mjs tests/dispatch.test.mjs",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "dependencies": {
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "embedded-postgres": "17.5.0-beta.15"
+  }
+}

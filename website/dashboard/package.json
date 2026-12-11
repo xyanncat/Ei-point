@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node ../../scripts/build-project-assets.mjs && next build",
+    "build": "node scripts/build-project-assets.mjs && next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit"
   },

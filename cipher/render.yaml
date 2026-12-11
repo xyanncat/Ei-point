@@ -6,7 +6,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    dockerContext: .
+    dockerContext: ./cipher
     dockerfilePath: ./cipher/gateway/Dockerfile
     healthCheckPath: /health/live
     envVars:

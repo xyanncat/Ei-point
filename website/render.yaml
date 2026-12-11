@@ -7,7 +7,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    dockerContext: .
+    dockerContext: ./website
     dockerfilePath: ./website/api/Dockerfile
     dockerCommand: sh /app/start-api.sh
     healthCheckPath: /healthz
